@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './styles.css'
+import './editorial.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -22,8 +23,7 @@ const social = [
   ['GitHub', 'https://github.com/omgblaay'],
 ]
 
-function Arrow({ diagonal = true }) { return <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">{diagonal ? '↗' : '↓'}</span> }
-function Pill({ href, children, dark = false, external = false, className = '' }) { return <a className={`pill group ${dark ? 'pill-dark' : 'pill-light'} ${className}`} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{children}<Arrow /></a> }
+function Pill({ href, children, dark = false, external = false, className = '' }) { return <a className={`pill ${dark ? 'pill-dark' : 'pill-light'} ${className}`} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{children}</a> }
 
 function Header({ dark = false }) {
   const [open, setOpen] = useState(false)
@@ -36,7 +36,7 @@ function Header({ dark = false }) {
         <a href={home ? '#tools' : '/#tools'} onClick={() => setOpen(false)}>Tools <span className="nav-count">2</span></a>
         <a href={home ? '#about-me' : '/#about-me'} onClick={() => setOpen(false)}>About me</a>
         <a href={home ? '#tech-stack' : '/#tech-stack'} onClick={() => setOpen(false)}>Tech stack</a>
-        <a href="mailto:krystianblaszczyk05@gmail.com?subject=Portfolio%20enquiry" className="nav-cta">Get in touch <Arrow /></a>
+        <a href="mailto:krystianblaszczyk05@gmail.com?subject=Portfolio%20enquiry" className="nav-cta">Get in touch</a>
       </nav>
       <button className="menu-button" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
     </div>
@@ -45,7 +45,7 @@ function Header({ dark = false }) {
 
 function Footer({ dark = true }) { return <footer className={`footer ${dark ? 'footer-dark' : ''}`}><div className="container-shell footer-main"><div><p className="eyebrow">Have a project in mind?</p><h2>Let’s make it<br /><span>work beautifully.</span></h2><Pill href="mailto:krystianblaszczyk05@gmail.com?subject=Let%27s%20work%20together" dark>Get in touch</Pill></div><div className="footer-side"><p>Design 🤝 Development</p><p>A designer-developer hybrid building premium digital products with advanced Figma systems and custom front-end experiences.</p><div className="footer-socials">{social.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</div></div></div><div className="container-shell footer-bottom"><span>© {new Date().getFullYear()} Krystian Blaszczyk</span><span>Designed and built with React + Tailwind CSS</span><a href="/#hero">Back to top ↑</a></div></footer> }
 
-function HomeHero() { return <section id="hero" className="home-hero grid-lines"><div className="container-shell hero-content"><p className="hero-intro">Hi, I’m Krystian Blaszczyk</p><div className="role-list"><span className="availability"><i /> Open to work</span><span>UI/UX Designer</span><span>Webflow Developer</span><span>Front-end Developer</span></div><h1>I design &amp; build<br /><em>digital products.</em></h1><p className="hero-description">A designer-developer hybrid building premium digital products. Specializing in Figma architectures, UI kits and design systems, custom Webflow, and front-end development.</p><div className="hero-actions"><Pill href="#selected-work" dark>View selected work</Pill><Pill href="#about-me" dark>Learn more about me</Pill><div className="hero-socials">{social.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</div></div></div><span className="hero-scroll">Scroll to explore ↓</span></section> }
+function HomeHero() { return <section id="hero" className="home-hero grid-lines"><div className="container-shell hero-content"><p className="hero-intro">Hi, I’m Krystian Blaszczyk</p><div className="role-list"><span className="availability"><i /> Open to work</span><span>UI/UX Designer</span><span>Webflow Developer</span><span>Front-end Developer</span></div><h1>I design &amp; build<br /><em>digital products.</em></h1><p className="hero-description">A designer-developer hybrid building premium digital products. Specializing in Figma architectures, UI kits and design systems, custom Webflow, and front-end development.</p><div className="hero-actions"><Pill href="#selected-work" dark>View selected work</Pill><Pill href="#about-me" dark>Learn more about me</Pill><div className="hero-socials">{social.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</div></div></div><a className="hero-preview" href="#about-me" aria-label="Meet Krystian"><img src="/media/portrait.webp" alt="Krystian with his two dogs" /><span>Behind the work <strong>Krystian / Designer & developer</strong></span></a><span className="hero-scroll">Scroll to explore ↓</span></section> }
 
 function Work() { return <section id="selected-work" className="work-section dark-section grid-lines"><div className="container-shell section-heading"><div><p className="eyebrow">01 / Selected work</p><h2>Work<span className="heading-count">06</span></h2></div><p>Digital products, systems, and experiences built across design and development.</p></div><div className="container-shell work-grid">{projects.map((project, index) => <article className={`work-card reveal ${project.featured ? 'work-card-featured' : ''}`} key={project.name}><a href={project.href} className="work-card-link" target={project.href.startsWith('http') ? '_blank' : undefined} rel={project.href.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={`View ${project.name}`}><div className="work-image"><img src={project.image} alt={`${project.name} project preview`} loading={index > 1 ? 'lazy' : 'eager'} /><span className="work-open">View project ↗</span></div><div className="work-meta"><div><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p className="work-description">{project.description}</p></div><span className="work-year">{project.year}</span></div></a></article>)}</div></section> }
 
@@ -89,7 +89,8 @@ function App() {
     })
     return () => context.revert()
   }, [])
-  return location.pathname.startsWith('/project/loadoutize') || location.pathname.startsWith('/project/ldtize') ? <LoadoutizeCase /> : <Home />
+  const page = location.pathname.startsWith('/project/loadoutize') || location.pathname.startsWith('/project/ldtize') ? <LoadoutizeCase /> : <Home />
+  return <><div className="bottom-progressive-blur" aria-hidden="true"><span /><span /><span /></div>{page}</>
 }
 
 createRoot(document.getElementById('root')).render(<App />)
