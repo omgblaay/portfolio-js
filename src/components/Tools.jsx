@@ -2,6 +2,69 @@ import { LuArrowUpRight } from 'react-icons/lu'
 import Button from './Button.jsx'
 import { sitePath } from '../lib/paths.js'
 
+const mySkills = [
+  {
+    name: 'UX case study',
+    description: 'Turn project notes and research into a clear portfolio story.',
+  },
+  {
+    name: 'CV skill',
+    description: 'Create and refine a CV from real experience and project work.',
+  },
+]
+
+const popularSkills = [
+  {
+    name: 'Frontend Design',
+    description: 'Build distinctive, production-ready interfaces.',
+    category: 'UI / UX',
+    href: 'https://www.skills.sh/anthropics/skills/frontend-design',
+  },
+  {
+    name: 'UI/UX Pro Max',
+    description: 'Explore interface patterns, palettes, typography, and UX guidance.',
+    category: 'UI / UX',
+    href: 'https://www.skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max',
+  },
+  {
+    name: 'Web Design Guidelines',
+    description: 'Review interfaces for accessibility and usability issues.',
+    category: 'UI / UX',
+    href: 'https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines',
+  },
+  {
+    name: 'Usability Test Plan',
+    description: 'Plan structured tests for designs and prototypes.',
+    category: 'User testing',
+    href: 'https://www.skills.sh/owl-listener/designer-skills/usability-test-plan',
+  },
+  {
+    name: 'Interview Script',
+    description: 'Prepare open-ended questions for user interviews.',
+    category: 'User research',
+    href: 'https://www.skills.sh/owl-listener/designer-skills/interview-script',
+  },
+]
+
+function SkillLink({ name, description, category, href }) {
+  const placeholder = !href
+  return (
+    <a
+      href={href || '#'}
+      {...(placeholder
+        ? { 'aria-disabled': true, onClick: (event) => event.preventDefault() }
+        : { target: '_blank', rel: 'noopener noreferrer' })}
+    >
+      <span>
+        <span className="skill-links__category">{category || 'My skill'}{placeholder ? ' · Link coming soon' : ''}</span>
+        <strong>{name}</strong>
+        <small>{description}</small>
+      </span>
+      <LuArrowUpRight aria-hidden="true" />
+    </a>
+  )
+}
+
 export default function Tools() {
   return (
     <section id="tools" className="tools-section grid-lines">
@@ -48,6 +111,30 @@ export default function Tools() {
             </div>
           </div>
         </article>
+      </div>
+      <div className="container-shell skill-links">
+        <div className="skill-links__group">
+          <div className="skill-links__heading"><h3>Skills I made</h3></div>
+          <div className="skill-links__list">
+            {mySkills.map((skill) => <SkillLink key={skill.name} {...skill} />)}
+          </div>
+        </div>
+        <div className="skill-links__group">
+          <div className="skill-links__heading"><h3>My favorite</h3></div>
+          <div className="skill-links__list">
+            <SkillLink
+              name="Claude Liquid Glass"
+              description="Build native iOS interfaces with Liquid Glass and haptic feedback."
+              category="iOS UI"
+            />
+          </div>
+        </div>
+        <div className="skill-links__group">
+          <div className="skill-links__heading"><h3>Popular skills to explore</h3></div>
+          <div className="skill-links__list">
+            {popularSkills.map((skill) => <SkillLink key={skill.name} {...skill} />)}
+          </div>
+        </div>
       </div>
     </section>
   );

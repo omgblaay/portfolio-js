@@ -15,10 +15,14 @@ export default function Home() {
         <HomeHero />
         <WorkTransition />
         <Work />
+        <WorkTransition from="#101010" to="#171717" />
         <Tools />
+        <WorkTransition from="#171717" to="#e8e8e8" />
         <About />
+        <WorkTransition from="#e8e8e8" to="#dedede" />
         <Stack />
       </main>
+      <WorkTransition from="#dedede" to="#191919" />
       <Footer />
     </>
   );

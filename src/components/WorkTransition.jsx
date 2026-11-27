@@ -23,7 +23,7 @@ const rankSets = {
 
 const clamp = (value) => Math.max(0, Math.min(1, value))
 
-export default function WorkTransition() {
+export default function WorkTransition({ from = '#e9e9e9', to = '#101010' }) {
   const sectionRef = useRef(null)
 
   useEffect(() => {
@@ -59,5 +59,5 @@ export default function WorkTransition() {
     }
   }, [])
 
-  return <div className="work-transition" ref={sectionRef} aria-hidden="true"><div className="work-transition-grid">{Array.from({ length: TILE_COUNT }, (_, index) => <span className="work-transition-tile" key={index} />)}</div></div>
+  return <div className="work-transition" ref={sectionRef} aria-hidden="true" style={{ '--transition-from': from, '--transition-to': to }}><div className="work-transition-grid">{Array.from({ length: TILE_COUNT }, (_, index) => <span className="work-transition-tile" key={index} />)}</div></div>
 }

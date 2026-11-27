@@ -25,7 +25,7 @@ export default function ProjectCase({ slug }) {
             <Button href={project.externalUrl} external>View project <LuArrowUpRight aria-hidden="true" /></Button>
           </div>
         </div>
-        <CaseStudyMedia hero image={study.heroImage} alt={`${project.name} project overview`} prompt="Add the case study cover image." />
+        <CaseStudyMedia hero image={study.heroImage} alt={`${project.name} project preview`} />
         <dl className="case-study-facts">
           <div><dt>Project</dt><dd>{project.name}</dd></div>
           <div><dt>My contribution</dt><dd>{project.contribution}</dd></div>
@@ -35,28 +35,25 @@ export default function ProjectCase({ slug }) {
       </section>
 
       <section className="case-study-section case-study-wide" id="context">
-        <div className="case-study-heading"><span className="case-study-number">01</span><h2>The project</h2><p>Context</p></div>
+        <div className="case-study-heading"><span className="case-study-number">01</span><h2>{study.contextTitle}</h2><p>Context</p></div>
         <div className="case-study-draft-copy">
-          <p>{study.context}</p>
-          <p className="case-study-draft-prompt">Add the original brief, audience, goal, and constraints.</p>
+          {study.context.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </section>
 
       <section className="case-study-section case-study-wide" id="work">
-        <div className="case-study-heading"><span className="case-study-number">02</span><h2>My work</h2><p>Decisions and execution</p></div>
+        <div className="case-study-heading"><span className="case-study-number">02</span><h2>{study.workTitle}</h2><p>Design and delivery</p></div>
         <div className="case-study-draft-copy">
-          <p>{study.contribution}</p>
-          <p className="case-study-draft-prompt">Add the key decisions, iterations, collaborators, and your exact scope.</p>
+          {study.work.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
-        <CaseStudyMedia image={study.workImage} alt={`${project.name} project detail`} prompt={study.artifactPrompt} />
       </section>
 
       <TechnologyNetwork slug={slug} />
 
       <section className="case-study-section case-study-wide" id="outcome">
-        <div className="case-study-heading"><span className="case-study-number">03</span><h2>Outcome</h2><p>Evidence and learning</p></div>
+        <div className="case-study-heading"><span className="case-study-number">03</span><h2>{study.outcomeTitle}</h2><p>Outcome</p></div>
         <div className="case-study-draft-copy">
-          <p className="case-study-draft-prompt">Add the delivered state, observed results, and what you learned. Include measurements only when you have a source.</p>
+          {study.outcome.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </section>
 
