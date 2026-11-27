@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Button from '../components/Button.jsx'
+import Link from '../components/Link.jsx'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import LoadoutCardShowcase from '../components/LoadoutCardShowcase.jsx'
 import TechnologyNetwork from '../components/TechnologyNetwork.jsx'
+import CaseStudyTitleBar from '../components/CaseStudyTitleBar.jsx'
 import { sitePath } from '../lib/paths.js'
 import { LuArrowUpRight } from 'react-icons/lu'
 
@@ -25,6 +27,7 @@ function SectionHeading({ number, title, aside }) {
 
 function LoadoutizeCase() {
   const [active, setActive] = useState('context')
+  const titleRef = useRef(null)
 
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
@@ -44,7 +47,8 @@ function LoadoutizeCase() {
       <section className="case-study-hero case-study-wide" aria-labelledby="case-title">
         <div className="case-study-intro">
           <p className="case-study-kicker">Independent product · UX case study · 2026</p>
-          <h1 id="case-title">Loadoutize</h1>
+          <h1 id="case-title" ref={titleRef}>Loadoutize</h1>
+          <CaseStudyTitleBar title="Loadoutize" titleRef={titleRef} />
           <p>A shareable home for gaming loadouts, connecting a creator’s build to the content where players discovered it.</p>
           <div className="case-study-hero-actions">
             <Button href="https://loadoutize.com/" external>Explore the product <LuArrowUpRight aria-hidden="true" /></Button>
@@ -126,10 +130,15 @@ function LoadoutizeCase() {
         </div>
       </section>
 
-      <a className="case-study-next case-study-wide" href={`${sitePath()}#selected-work`}><span>Continue exploring</span><strong>Back to selected work</strong><LuArrowUpRight aria-hidden="true" /></a>
+      <Link className="case-study-next case-study-wide" href={`${sitePath()}#selected-work`} plain><span>Continue exploring</span><strong>Back to selected work</strong><LuArrowUpRight aria-hidden="true" /></Link>
     </main>
     <Footer />
-    <nav className="case-index" aria-label="Case study sections"><div className="case-index-inner">{sections.map(([label, id]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>)}</div></nav>
+    <nav className="case-index" aria-label="Case study sections"><div className="case-index-inner">{sections.map(([label, id], index) => {
+      const activeIndex = sections.findIndex(([, sectionId]) => sectionId === active)
+      const isActive = active === id
+      const isAdjacent = Math.abs(index - activeIndex) === 1
+      return <Link key={id} href={`#${id}`} plain className={`case-index-link${isActive ? ' is-active' : ''}${isAdjacent ? ' is-adjacent' : ''}`} aria-current={isActive ? 'location' : undefined} aria-label={label}><span className="case-index-label">{label}</span></Link>
+    })}</div></nav>
   </div>
 }
 

@@ -1,6 +1,14 @@
 import Button from './Button.jsx'
+import Link from './Link.jsx'
 import { experience } from '../data/portfolio.js'
 import { sitePath } from '../lib/paths.js'
+import { FaDribbble, FaGithub, FaLinkedinIn } from 'react-icons/fa'
+
+const socials = [
+  ['LinkedIn', 'https://linkedin.com/in/sovadzn/', FaLinkedinIn],
+  ['Dribbble', 'https://dribbble.com/sowaa', FaDribbble],
+  ['GitHub', 'https://github.com/omgblaay', FaGithub],
+]
 
 export default function About() {
   return (
@@ -9,7 +17,7 @@ export default function About() {
         <div className="about-heading">
           <p className="eyebrow">03 / Who am I?</p>
           <h2>
-            About me<span className="period">.</span>
+            A bit about me<span className="period">.</span>
           </h2>
         </div>
         <div className="about-layout">
@@ -36,16 +44,24 @@ export default function About() {
               interfaces.
             </p>
             <div className="language-row">
-              <span>
+              <span className="language-item">
+                <span className="language-flag" aria-hidden="true">🇵🇱</span>
                 Polish <b>Native</b>
               </span>
-              <span>
+              <span className="language-item">
+                <span className="language-flag" aria-hidden="true">🇬🇧</span>
                 English <b>C1/C2</b>
               </span>
-              <span>
+              <span className="language-item">
+                <span className="language-flag" aria-hidden="true">🇩🇪</span>
                 German <b>B2/C1</b>
               </span>
             </div>
+            <nav className="about-socials" aria-label="Social profiles">
+              {socials.map(([label, href, Icon]) => <Link key={label} href={href} external arrow>
+                <Icon aria-hidden="true" /> {label}
+              </Link>)}
+            </nav>
             <Button href="mailto:krystianblaszczyk05@gmail.com?subject=Hello">
               Get in touch
             </Button>

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { projectTechnologies } from "../data/projectTechnologies.js";
 
 const logos = {
-  Figma: "figma.svg", Codex: "codex.svg", "Claude Code": "claude-code.svg",
+  Figma: "figma-custom.png", Codex: "codex.svg", "Claude Code": "claude-code.svg",
   OpenCode: "opencode.svg", Supabase: "supabase.svg", Vercel: "vercel.svg",
   React: "react.svg", "Next.js": "nextjs.svg", "Tailwind CSS": "tailwindcss.svg",
   Webflow: "webflow.svg", GSAP: "gsap.svg", TypeScript: "typescript.svg",

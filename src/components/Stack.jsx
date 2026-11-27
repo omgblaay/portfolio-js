@@ -7,7 +7,7 @@ export default function Stack() {
         <div>
           <p className="eyebrow">04 / How I work</p>
           <h2>
-            Tech stack<span className="period">.</span>
+            How I build<span className="period">.</span>
           </h2>
         </div>
         <p>Choosing the right tools for a clear, maintainable result.</p>

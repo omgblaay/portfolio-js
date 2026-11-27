@@ -97,7 +97,23 @@ export default function HeroParticles() {
           y: 26,
           duration: 1.35,
           ease: 'elastic.out(1, 0.68)',
-          clearProps: 'opacity,transform',
+          onComplete: () => {
+            gsap.to(canvas, {
+              scale: 1.035,
+              duration: 1.8,
+              ease: 'sine.inOut',
+              repeat: -1,
+              yoyo: true,
+              transformOrigin: '50% 50%',
+            })
+            gsap.to(canvas, {
+              y: -7,
+              duration: 3.2,
+              ease: 'sine.inOut',
+              repeat: -1,
+              yoyo: true,
+            })
+          },
         })
         gsap.to(scrollRef.current, {
           y: -48,
@@ -193,8 +209,27 @@ export default function HeroParticles() {
       const scale = bounds.width / W
       return { x: (event.clientX - bounds.left) / scale, y: (event.clientY - bounds.top) / scale }
     }
-    const move = (event) => { if (!reducedMotion) { hand = where(event); run() } }
-    const leave = () => { hand = null; run() }
+    const move = (event) => {
+      if (reducedMotion) return
+      hand = where(event)
+      const bounds = canvas.getBoundingClientRect()
+      const x = (event.clientX - bounds.left) / bounds.width * 2 - 1
+      const y = (event.clientY - bounds.top) / bounds.height * 2 - 1
+      gsap.to(canvas, {
+        rotationY: x * 11,
+        rotationX: y * -9,
+        duration: 0.65,
+        ease: 'power2.out',
+        transformPerspective: 620,
+        overwrite: 'auto',
+      })
+      run()
+    }
+    const leave = () => {
+      hand = null
+      if (!reducedMotion) gsap.to(canvas, { rotationX: 0, rotationY: 0, duration: 0.9, ease: 'elastic.out(1, 0.75)', overwrite: 'auto' })
+      run()
+    }
     const nextShape = (point) => {
       if (!reducedMotion && point) {
         for (const dot of dots) {

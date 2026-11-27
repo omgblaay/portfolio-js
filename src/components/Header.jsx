@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { LuMail, LuMenu, LuX } from 'react-icons/lu'
 import Button from './Button.jsx'
+import Link from './Link.jsx'
 import { sitePath } from '../lib/paths.js'
 
 const logo = sitePath('media/logo.svg')
@@ -43,41 +44,30 @@ export default function Header({ dark = false }) {
   return (
     <header ref={headerRef} className={`site-header ${dark ? "site-header-dark" : ""} ${scrolled ? "is-scrolled" : ""} ${overDark ? "is-over-dark" : ""}`}>
       <div className="header-inner">
-        <a
+        <Link
           href={sitePath()}
           className="brand"
+          plain
           aria-label="Krystian Blaszczyk home"
         >
           <img src={logo} alt="" />
-        </a>
+        </Link>
         <nav
           className={`header-links ${open ? "is-open" : ""}`}
           aria-label="Main navigation"
         >
-          <a
-            href={home ? "#selected-work" : `${sitePath()}#selected-work`}
-            onClick={() => setOpen(false)}
-          >
+          <Button href={home ? "#selected-work" : `${sitePath()}#selected-work`} className="nav-link" indicator={false} onClick={() => setOpen(false)}>
             Works <span className="nav-count">6</span>
-          </a>
-          <a
-            href={home ? "#tools" : `${sitePath()}#tools`}
-            onClick={() => setOpen(false)}
-          >
+          </Button>
+          <Button href={home ? "#tools" : `${sitePath()}#tools`} className="nav-link" indicator={false} onClick={() => setOpen(false)}>
             Tools <span className="nav-count">2</span>
-          </a>
-          <a
-            href={home ? "#about-me" : `${sitePath()}#about-me`}
-            onClick={() => setOpen(false)}
-          >
+          </Button>
+          <Button href={home ? "#about-me" : `${sitePath()}#about-me`} className="nav-link" indicator={false} onClick={() => setOpen(false)}>
             About me
-          </a>
-          <a
-            href={home ? "#tech-stack" : `${sitePath()}#tech-stack`}
-            onClick={() => setOpen(false)}
-          >
+          </Button>
+          <Button href={home ? "#tech-stack" : `${sitePath()}#tech-stack`} className="nav-link" indicator={false} onClick={() => setOpen(false)}>
             Tech stack
-          </a>
+          </Button>
           <Button
             href="mailto:krystianblaszczyk05@gmail.com?subject=Portfolio%20enquiry"
             className="mobile-contact"

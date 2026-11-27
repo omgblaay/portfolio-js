@@ -1,8 +1,11 @@
+import { useRef } from 'react'
 import { LuArrowUpRight } from 'react-icons/lu'
 import Button from '../components/Button.jsx'
+import Link from '../components/Link.jsx'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import TechnologyNetwork from '../components/TechnologyNetwork.jsx'
+import CaseStudyTitleBar from '../components/CaseStudyTitleBar.jsx'
 import { sitePath } from '../lib/paths.js'
 
 const image = (name) => sitePath(`media/letterbox-case/${name}`)
@@ -25,19 +28,21 @@ function SectionTitle({ title, aside }) {
 
 function ProjectImage({ src, alt, caption, className = '' }) {
   return <figure className={`letterbox-image ${className}`}>
-    {className === 'letterbox-image-map' ? <a href={image(src)} target="_blank" rel="noopener noreferrer" aria-label="Open full-size LetterBox screen map"><img src={image(src)} alt={alt} loading="lazy" /></a> : <img src={image(src)} alt={alt} loading="lazy" />}
+    {className === 'letterbox-image-map' ? <Link href={image(src)} external plain aria-label="Open full-size LetterBox screen map"><img src={image(src)} alt={alt} loading="lazy" /></Link> : <img src={image(src)} alt={alt} loading="lazy" />}
     <figcaption>{caption}</figcaption>
   </figure>
 }
 
 export default function LetterBoxCase() {
+  const titleRef = useRef(null)
   return <div className="case-study letterbox-case">
     <Header dark />
     <main>
       <section className="case-study-hero case-study-wide letterbox-hero" aria-labelledby="case-title">
         <div className="case-study-intro">
           <p className="case-study-kicker">OneHive GmbH · Mobile UX / UI</p>
-          <h1 id="case-title">LetterBox Mobile</h1>
+          <h1 id="case-title" ref={titleRef}>LetterBox Mobile</h1>
+          <CaseStudyTitleBar title="LetterBox Mobile" titleRef={titleRef} />
           <p>A digital way to receive physical letters, follow deliveries, and manage mail from one mobile inbox.</p>
           <div className="case-study-hero-actions">
             <Button href={prototype} external>Explore the prototype <LuArrowUpRight aria-hidden="true" /></Button>
@@ -95,7 +100,7 @@ export default function LetterBoxCase() {
         <div className="case-study-actions"><Button href={prototype} external>Open Figma prototype <LuArrowUpRight aria-hidden="true" /></Button></div>
       </section>
 
-      <a className="case-study-next case-study-wide" href={`${sitePath()}#selected-work`}><span>Continue exploring</span><strong>Back to selected work</strong><LuArrowUpRight aria-hidden="true" /></a>
+      <Link className="case-study-next case-study-wide" href={`${sitePath()}#selected-work`} plain><span>Continue exploring</span><strong>Back to selected work</strong><LuArrowUpRight aria-hidden="true" /></Link>
     </main>
     <Footer />
   </div>

@@ -1,8 +1,9 @@
-import { FaDribbble, FaGithub, FaLinkedinIn } from 'react-icons/fa6'
-import { LuArrowDown, LuArrowUpRight } from 'react-icons/lu'
-import Button from './Button.jsx'
-import HeroParticles from './HeroParticles.jsx'
-import { sitePath } from '../lib/paths.js'
+import { FaDribbble, FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { LuArrowUpRight } from "react-icons/lu";
+import Button from "./Button.jsx";
+import Link from "./Link.jsx";
+import HeroParticles from "./HeroParticles.jsx";
+import { sitePath } from "../lib/paths.js";
 
 export default function HomeHero() {
   return (
@@ -26,9 +27,14 @@ export default function HomeHero() {
             <h1>
               AI-native product
               <br />
-              designer & developer.
+              designer & developer
             </h1>
-            <Button href="https://github.com/omgblaay/portfolio-js" external className="hero-portfolio-repo" aria-label="View this portfolio project on GitHub">
+            <Button
+              href="https://github.com/omgblaay/portfolio-js"
+              external
+              className="hero-portfolio-repo"
+              aria-label="View this portfolio project on GitHub"
+            >
               <FaGithub aria-hidden="true" />
               View this project on GitHub
             </Button>
@@ -38,9 +44,9 @@ export default function HomeHero() {
               I turn complex ideas into clear product interfaces, then build
               them for the web.
             </p>
-            <a href="#about-me">
-              More about me <LuArrowUpRight aria-hidden="true" />
-            </a>
+            <Link href="#about-me" arrow>
+              More about me
+            </Link>
             <div className="hero-social-links">
               <Button href="https://linkedin.com/in/sovadzn/" external>
                 <FaLinkedinIn aria-hidden="true" />
@@ -57,10 +63,11 @@ export default function HomeHero() {
             </div>
           </div>
         </div>
-        <a
+        <Link
           className="hero-feature"
           href={sitePath("project/loadoutize/")}
           aria-label="View Loadoutize case study"
+          plain
         >
           <div className="hero-feature-image">
             <img
@@ -93,12 +100,12 @@ export default function HomeHero() {
               </span>
             </div>
           </div>
-        </a>
+        </Link>
         <div className="hero-bottomline">
           <span>Selected work, 2022—2026</span>
-          <a href="#selected-work">
-            All projects <LuArrowDown aria-hidden="true" />
-          </a>
+          <Link href="#selected-work" arrow="down">
+            All projects
+          </Link>
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import { LuArrowUpRight } from 'react-icons/lu'
 import Button from './Button.jsx'
+import Link from './Link.jsx'
 import { sitePath } from '../lib/paths.js'
 
 const mySkills = [
@@ -13,7 +14,10 @@ const mySkills = [
   },
 ]
 
-const popularSkills = [
+const favoriteSkills = [
+  {
+    name: 'Claude Liquid Glass',
+  },
   {
     name: 'Frontend Design',
     description: 'Build distinctive, production-ready interfaces.',
@@ -49,11 +53,13 @@ const popularSkills = [
 function SkillLink({ name, description, category, href }) {
   const placeholder = !href
   return (
-    <a
+    <Link
       href={href || '#'}
+      plain
+      external={!placeholder}
       {...(placeholder
         ? { 'aria-disabled': true, onClick: (event) => event.preventDefault() }
-        : { target: '_blank', rel: 'noopener noreferrer' })}
+        : {})}
     >
       <span>
         <span className="skill-links__category">{category || 'My skill'}{placeholder ? ' · Link coming soon' : ''}</span>
@@ -61,7 +67,7 @@ function SkillLink({ name, description, category, href }) {
         <small>{description}</small>
       </span>
       <LuArrowUpRight aria-hidden="true" />
-    </a>
+    </Link>
   )
 }
 
@@ -72,7 +78,7 @@ export default function Tools() {
         <div>
           <p className="eyebrow">02 / Tools I made</p>
           <h2>
-            Tools<span className="heading-count">02</span>
+            Things I’ve built<span className="heading-count">02</span>
           </h2>
         </div>
         <p>
@@ -120,19 +126,21 @@ export default function Tools() {
           </div>
         </div>
         <div className="skill-links__group">
-          <div className="skill-links__heading"><h3>My favorite</h3></div>
-          <div className="skill-links__list">
-            <SkillLink
-              name="Claude Liquid Glass"
-              description="Build native iOS interfaces with Liquid Glass and haptic feedback."
-              category="iOS UI"
-            />
-          </div>
-        </div>
-        <div className="skill-links__group">
-          <div className="skill-links__heading"><h3>Popular skills to explore</h3></div>
-          <div className="skill-links__list">
-            {popularSkills.map((skill) => <SkillLink key={skill.name} {...skill} />)}
+          <div className="skill-links__heading"><h3>My favs</h3></div>
+          <div className="skill-links__list skill-links__list--plain">
+            {favoriteSkills.map(({ name, href }) => (
+              <Link
+                key={name}
+                href={href || '#'}
+                external={Boolean(href)}
+                arrow
+                {...(href
+                  ? {}
+                  : { 'aria-disabled': true, onClick: (event) => event.preventDefault(), title: 'Link coming soon' })}
+              >
+                {name}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

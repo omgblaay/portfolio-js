@@ -66,6 +66,14 @@
 .case-study main{padding-top:0}
 .case-study-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,85px);align-items:center;padding-top:clamp(135px,11vw,190px)}
 .case-study-intro{max-width:670px}
+.case-study-title-sentinel{display:block;width:1px;height:1px;margin:0;pointer-events:none}
+.case-study-intro h1#case-title{position:relative;z-index:51;transform-origin:top left;transition:font-size .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1),color .25s ease}
+.case-study-intro h1#case-title.is-stuck{position:fixed;top:14px;left:max(48px,calc((100vw - 1440px)/2));max-width:calc(100vw - 96px);margin:0;color:#f2f2f2;font-size:1.05rem;line-height:1.2;letter-spacing:-.02em;transform:translateY(0)}
+.case-study:has(.case-study-intro h1#case-title.is-stuck) .site-header{visibility:hidden;opacity:0;pointer-events:none}
+.case-drawer .case-study-intro h1#case-title.is-stuck{position:fixed;top:14px;left:max(48px,calc((100vw - 1440px)/2));z-index:101;width:max-content;max-width:calc(100vw - 96px);margin:0;color:#f2f2f2;font-size:1.05rem;line-height:1.2;letter-spacing:-.02em;transform:translateY(0)}
+.case-study:has(.case-study-intro h1#case-title.is-stuck)::before{content:"";position:fixed;z-index:50;inset:0 0 auto;height:112px;background:linear-gradient(to bottom,#101010 0%,#101010e8 48%,#10101000 100%);pointer-events:none;animation:case-title-gradient-in .38s ease both}
+.case-drawer:has(.case-study-intro h1#case-title.is-stuck)::before{content:"";position:sticky;display:block;top:0;z-index:100;height:112px;margin-bottom:-112px;background:linear-gradient(to bottom,#101010 0%,#101010e8 56%,#10101000 100%);pointer-events:none;animation:case-title-gradient-in .38s ease both}
+@keyframes case-title-gradient-in{from{opacity:0}to{opacity:1}}
 .case-study-kicker{margin:0 0 28px;color:#959595;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .case-study-intro h1{max-width:11ch;margin:0 0 30px;font-family:"Plus Jakarta Sans Variable",Arial,Helvetica,sans-serif;font-size:clamp(3.8rem,6vw,6.8rem);line-height:.95;letter-spacing:normal;text-wrap:balance}
 .case-study-intro>p:not(.case-study-kicker){max-width:56ch;color:#c4c4c4;font-size:clamp(1.08rem,1.3vw,1.3rem);line-height:1.55}
@@ -130,11 +138,15 @@
 .case-study-next strong{font-family:"Plus Jakarta Sans Variable",Arial,Helvetica,sans-serif;font-size:clamp(2.2rem,4vw,4.4rem);line-height:1;letter-spacing:normal}
 .case-study-next span:last-child{align-self:center;font-size:2.5rem}
 .case-study-next:hover{background:linear-gradient(115deg,#282828,#323232)}
-.case-index{position:fixed;z-index:70;inset:auto 0 0;background:#161616ed;border-top:1px solid #ffffff35;box-shadow:0 -10px 40px #00000088;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.case-index-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;width:min(1440px,calc(100% - 96px));height:64px;margin:auto}
-.case-index a{display:inline-flex;align-items:center;height:100%;border-top:2px solid transparent;color:#b2b2b2;font-size:.84rem;font-weight:600;white-space:nowrap}
-.case-index a:hover{color:#ffffff}
-.case-index a[aria-current]{border-top-color:#8e8e8e;color:#ffffff}
+.case-index{position:fixed;z-index:70;top:50%;right:30px;transform:translateY(-50%);pointer-events:none}
+.case-index-inner{display:flex;flex-direction:column;align-items:flex-end;gap:11px}
+.case-index-link{position:relative;display:flex;width:42px;height:16px;align-items:center;justify-content:flex-end;pointer-events:auto;outline-offset:4px}
+.case-index-link::before{content:"";display:block;width:15px;height:2px;border-radius:2px;background:#777;transition:width .42s cubic-bezier(.2,1.6,.4,1),background-color .22s ease}
+.case-index-link.is-adjacent::before{width:25px;background:#b8b8b8}
+.case-index-link.is-active::before{width:38px;background:#fff}
+.case-index-link:hover::before,.case-index-link:focus-visible::before{width:38px;background:#fff}
+.case-index-label{position:absolute;right:calc(100% + 12px);padding:5px 9px;border-radius:5px;background:#171717eF;color:#fff;font-size:.75rem;font-weight:650;white-space:nowrap;opacity:0;transform:translateX(7px) scale(.97);transition:opacity .18s ease,transform .42s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+.case-index-link:hover .case-index-label,.case-index-link:focus-visible .case-index-label{opacity:1;transform:translateX(0) scale(1)}
 .case-study .footer{padding-bottom:110px}
 @media(max-width:1050px){
   .case-study-hero{gap:42px}
@@ -145,7 +157,9 @@
   .case-study-screen{grid-template-columns:35% 65%}
 }
 @media(max-width:760px){
-  .case-study-wide,.case-index-inner{width:calc(100% - 36px)}
+  .case-study-wide{width:calc(100% - 36px)}
+  .case-study-intro h1#case-title.is-stuck{top:16px;left:18px;max-width:calc(100vw - 36px)}
+  .case-drawer .case-study-intro h1#case-title.is-stuck{top:8px;left:18px}
   .case-study-hero{display:block;padding-top:120px}
   .case-study-intro h1{font-size:clamp(3.2rem,11vw,5rem);margin-bottom:26px}
   .case-study-intro>p:not(.case-study-kicker){font-size:1.05rem}
@@ -174,12 +188,12 @@
   .case-study-reflection{grid-template-columns:1fr;gap:38px}
   .case-study-next{margin:75px auto 105px;padding:28px;border-radius:22px}
   .case-study-next strong{font-size:2.5rem}
-  .case-index-inner{justify-content:flex-start;gap:27px;overflow-x:auto;scrollbar-width:none}
-  .case-index-inner::-webkit-scrollbar{display:none}
-  .case-index a{font-size:.78rem}
+  .case-index{right:12px}
   .case-study .footer{padding-bottom:115px}
 }
 .case-study-context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:70px;padding-top:24px;border-top:1px solid #ffffff3c}
+
+@media(prefers-reduced-motion:reduce){.case-study-intro h1#case-title{transition:none}.case-study:has(.case-study-intro h1#case-title.is-stuck)::before{animation:none}}
 .case-study-context-grid h3{margin:0 0 15px;font-family:"Plus Jakarta Sans Variable",Arial,Helvetica,sans-serif;font-size:clamp(1.5rem,2vw,2.2rem);letter-spacing:normal}
 .case-study-context-grid p{max-width:42ch;margin:0;color:#c4c4c4;line-height:1.6}
 .case-study-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}

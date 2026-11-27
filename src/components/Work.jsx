@@ -1,5 +1,6 @@
 import { LuArrowUpRight } from 'react-icons/lu'
 import { projects } from '../data/portfolio.js'
+import Link, { LinkText } from './Link.jsx'
 
 export default function Work() {
   return (
@@ -8,9 +9,7 @@ export default function Work() {
         <div>
           <p className="eyebrow">01 / Selected work</p>
           <h2>
-            Selected
-            <br />
-            work<span className="heading-count">06</span>
+            Selected work<span className="heading-count">06</span>
           </h2>
         </div>
         <p>
@@ -24,15 +23,11 @@ export default function Work() {
             className={`work-card reveal ${project.featured ? "work-card-featured" : ""}`}
             key={project.name}
           >
-            <a
+            <Link
               href={project.href}
               className="work-card-link"
-              target={project.href.startsWith("http") ? "_blank" : undefined}
-              rel={
-                project.href.startsWith("http")
-                  ? "noopener noreferrer"
-                  : undefined
-              }
+              external={project.href.startsWith("http")}
+              plain
               aria-label={`View ${project.name}`}
             >
               <div className="work-meta">
@@ -48,12 +43,12 @@ export default function Work() {
                   <strong className="work-project-name">{project.name}</strong>
                   <h3>{project.contribution}</h3>
                   <p className="work-description">{project.description}</p>
-                  <span className="work-text-link">
+                  <LinkText className="work-text-link">
                     {project.href.startsWith("http")
                       ? "View project"
                       : "Read the case study"}{" "}
                     <LuArrowUpRight aria-hidden="true" />
-                  </span>
+                  </LinkText>
                 </div>
               </div>
               <div className="work-image">
@@ -66,7 +61,7 @@ export default function Work() {
                   <LuArrowUpRight />
                 </span>
               </div>
-            </a>
+            </Link>
           </article>
         ))}
       </div>

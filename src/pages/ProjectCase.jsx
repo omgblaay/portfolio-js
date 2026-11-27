@@ -1,9 +1,12 @@
+import { useRef } from 'react'
 import { LuArrowUpRight } from 'react-icons/lu'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import Button from '../components/Button.jsx'
+import Link from '../components/Link.jsx'
 import CaseStudyMedia from '../components/CaseStudyMedia.jsx'
 import TechnologyNetwork from '../components/TechnologyNetwork.jsx'
+import CaseStudyTitleBar from '../components/CaseStudyTitleBar.jsx'
 import { caseStudies } from '../data/caseStudies.js'
 import { projects } from '../data/portfolio.js'
 import { sitePath } from '../lib/paths.js'
@@ -11,6 +14,7 @@ import { sitePath } from '../lib/paths.js'
 export default function ProjectCase({ slug }) {
   const project = projects.find((item) => item.slug === slug)
   const study = caseStudies[slug]
+  const titleRef = useRef(null)
   if (!project || !study) return null
 
   return <div className="case-study case-study-draft">
@@ -19,7 +23,8 @@ export default function ProjectCase({ slug }) {
       <section className="case-study-hero case-study-wide" aria-labelledby="case-title">
         <div className="case-study-intro">
           <p className="case-study-kicker">{project.type} · {project.year}</p>
-          <h1 id="case-title">{project.name}</h1>
+          <h1 id="case-title" ref={titleRef}>{project.name}</h1>
+          <CaseStudyTitleBar title={project.name} titleRef={titleRef} />
           <p>{project.description}</p>
           <div className="case-study-hero-actions">
             <Button href={project.externalUrl} external>View project <LuArrowUpRight aria-hidden="true" /></Button>
@@ -57,7 +62,7 @@ export default function ProjectCase({ slug }) {
         </div>
       </section>
 
-      <a className="case-study-next case-study-wide" href={`${sitePath()}#selected-work`}><span>Continue exploring</span><strong>Back to selected work</strong><LuArrowUpRight aria-hidden="true" /></a>
+      <Link className="case-study-next case-study-wide" href={`${sitePath()}#selected-work`} plain><span>Continue exploring</span><strong>Back to selected work</strong><LuArrowUpRight aria-hidden="true" /></Link>
     </main>
     <Footer />
   </div>

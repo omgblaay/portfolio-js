@@ -6,7 +6,7 @@
 
 <p align="center">
   AI-native product designer & developer<br />
-  Turning complex ideas into clear interfaces and building them for the web.
+  Turning complex ideas into clear interfaces and building them for the web
 </p>
 
 <p align="center">

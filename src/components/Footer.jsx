@@ -1,6 +1,7 @@
 import { FaDribbble, FaGithub, FaLinkedinIn } from 'react-icons/fa6'
-import { LuArrowUp, LuArrowUpRight, LuMail } from 'react-icons/lu'
+import { LuMail } from 'react-icons/lu'
 import Button from './Button.jsx'
+import Link from './Link.jsx'
 import { sitePath } from '../lib/paths.js'
 
 const social = [
@@ -33,16 +34,15 @@ export default function Footer({ dark = true }) {
           </p>
           <div className="footer-socials">
             {social.map(([name, href, Icon]) => (
-              <a
+              <Link
                 key={name}
                 href={href}
-                target="_blank"
-                rel="noopener noreferrer"
+                external
+                arrow
               >
                 <Icon aria-hidden="true" />
                 {name}
-                <LuArrowUpRight aria-hidden="true" />
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -50,9 +50,7 @@ export default function Footer({ dark = true }) {
       <div className="container-shell footer-bottom">
         <span>© {new Date().getFullYear()} Krystian Blaszczyk</span>
         <span>Designed and built with React + Tailwind CSS</span>
-        <a href={`${sitePath()}#hero`}>
-          Back to top <LuArrowUp aria-hidden="true" />
-        </a>
+        <Link href={`${sitePath()}#hero`} arrow="up">Back to top</Link>
       </div>
     </footer>
   );
