@@ -10,6 +10,8 @@ export const projects = [
       "A Modern Warfare 4 platform for exploring, creating, and sharing loadouts.",
     image: sitePath("media/loadoutize-cover.png"),
     href: sitePath("project/loadoutize/"),
+    slug: "loadoutize",
+    externalUrl: "https://loadoutize.com/",
     featured: true,
   },
   {
@@ -20,7 +22,9 @@ export const projects = [
     description:
       "An ongoing free Webflow template explored in Client First and Lumos versions.",
     image: sitePath("media/naidfe.png"),
-    href: "https://naidfe.webflow.io/",
+    href: sitePath("project/naidfe-template/"),
+    slug: "naidfe-template",
+    externalUrl: "https://naidfe.webflow.io/",
   },
   {
     name: "Pay-refore Template",
@@ -30,16 +34,20 @@ export const projects = [
     description:
       "A Webflow template built for a clear, considered payment experience.",
     image: sitePath("media/pay-refore.png"),
-    href: "https://blaay.framer.website/projects/wf1",
+    href: sitePath("project/pay-refore-template/"),
+    slug: "pay-refore-template",
+    externalUrl: "https://blaay.framer.website/projects/wf1",
   },
   {
     name: "LetterBox",
-    year: "2025",
-    type: "UI/UX · Concept",
-    contribution: "Designed the UI/UX concept for digital mail.",
-    description: "Receive your physical letters in digital form.",
+    year: "2021–present",
+    type: "Product design · Mobile",
+    contribution: "Designed the mobile experience and design system for OneHive GmbH.",
+    description: "Physical letters, organized in a digital inbox.",
     image: sitePath("media/letterbox.avif"),
-    href: "https://blaay.framer.website/projects/letterbox",
+    href: sitePath("project/letterbox/"),
+    slug: "letterbox",
+    externalUrl: "https://blaay.framer.website/projects/letterbox",
   },
   {
     name: "tap2link",
@@ -49,7 +57,9 @@ export const projects = [
     description:
       "Custom online profiles that bring contact information into one place.",
     image: sitePath("media/tap2link.avif"),
-    href: "https://venturelabs.team/de/cases/tap2link",
+    href: sitePath("project/tap2link/"),
+    slug: "tap2link",
+    externalUrl: "https://venturelabs.team/de/cases/tap2link",
   },
   {
     name: "MachineMaster",
@@ -58,7 +68,9 @@ export const projects = [
     contribution: "Designed a B2B sales tool for the machinery trade.",
     description: "A digital sales tool for the machinery trade.",
     image: sitePath("media/machinemaster.avif"),
-    href: "https://venturelabs.team/de/cases/machinemaster",
+    href: sitePath("project/machinemaster/"),
+    slug: "machinemaster",
+    externalUrl: "https://venturelabs.team/de/cases/machinemaster",
   },
 ];
 

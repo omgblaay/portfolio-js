@@ -42,19 +42,32 @@ const caseScroll = [
   '.case-study-flow > div',
   '.case-study-bridge',
   '.case-study-screen',
+  '.case-study-draft-media',
   '.case-study-build',
   '.case-study-reflection > div',
+  '.case-study-actions',
   '.case-study-next',
   '.footer-main > div',
 ]
 
-export default function PageMotion({ caseStudy }) {
+export default function PageMotion({ caseStudy, rootSelector }) {
   useLayoutEffect(() => {
+    const root = rootSelector ? document.querySelector(rootSelector) : document
+    if (!root) return undefined
     const media = gsap.matchMedia()
+    const scroller = rootSelector ? root : undefined
+    const findAll = (selector) => Array.from(root.querySelectorAll(selector))
+    const trigger = (element, start = 'top 88%') => ({
+      trigger: element,
+      scroller,
+      start,
+      once: true,
+    })
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const intro = (caseStudy ? caseIntro : homeIntro)
-        .map((selector) => document.querySelector(selector))
+        .filter((selector) => !(rootSelector && selector === '.case-study-hero-image'))
+        .map((selector) => root.querySelector(selector))
         .filter(Boolean)
 
       gsap.timeline({ defaults: { ease: 'power2.out' } })
@@ -67,24 +80,120 @@ export default function PageMotion({ caseStudy }) {
         })
 
       const selectors = caseStudy ? caseScroll : homeScroll
-      gsap.utils.toArray(selectors.join(',')).forEach((element) => {
+      findAll(selectors.join(',')).forEach((element) => {
         gsap.from(element, {
           opacity: 0,
           y: 18,
           duration: 0.68,
-          ease: 'power2.out',
+          ease: 'power3.out',
           clearProps: 'opacity,transform',
-          scrollTrigger: {
-            trigger: element,
-            start: 'top 88%',
-            once: true,
-          },
+          scrollTrigger: trigger(element),
         })
       })
+
+      if (caseStudy && root.querySelector('.letterbox-case')) {
+        findAll('.letterbox-section-title, .letterbox-prose, .letterbox-testing').forEach((element) => {
+          gsap.from(element, {
+            opacity: 0,
+            y: 24,
+            duration: 0.78,
+            ease: 'power3.out',
+            clearProps: 'opacity,transform',
+            scrollTrigger: trigger(element, 'top 84%'),
+          })
+        })
+
+        findAll('.letterbox-steps, .letterbox-features').forEach((group) => {
+          gsap.from(group.children, {
+            opacity: 0,
+            y: 22,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'opacity,transform',
+            scrollTrigger: trigger(group, 'top 84%'),
+          })
+        })
+
+        findAll('.letterbox-image').forEach((figure) => {
+          const picture = figure.querySelector('img')
+          if (!picture) return
+          gsap.from(figure, {
+            opacity: 0,
+            y: 28,
+            duration: 0.85,
+            ease: 'power3.out',
+            clearProps: 'opacity,transform',
+            scrollTrigger: trigger(figure, 'top 86%'),
+          })
+          gsap.from(picture, {
+            scale: 1.06,
+            duration: 1.1,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: trigger(figure, 'top 86%'),
+          })
+        })
+      }
+
+      if (caseStudy) {
+        const stage = root.querySelector('.loadout-card-feature__stage')
+        if (stage) {
+          const cards = findAll('.loadout-card-feature__wall > .loadout-preview-card')
+          const drift = gsap.to(cards, {
+            y: (index) => index % 2 === 0 ? 30 : -30,
+            duration: 4.2,
+            stagger: { each: 0.12, from: 'center' },
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+            paused: true,
+          })
+          const settle = gsap.delayedCall(0.18, () => {
+            gsap.to(drift, { timeScale: 1, duration: 0.8, ease: 'power2.out', overwrite: true })
+          }).pause()
+          const visibility = ScrollTrigger.create({
+            trigger: stage,
+            scroller,
+            start: 'top bottom',
+            end: 'bottom top',
+            onEnter: () => { if (!document.hidden) drift.play() },
+            onEnterBack: () => { if (!document.hidden) drift.play() },
+            onLeave: () => drift.pause(),
+            onLeaveBack: () => drift.pause(),
+            onUpdate: (self) => {
+              const velocity = Math.abs(self.getVelocity())
+              if (!self.isActive || velocity < 40) return
+              gsap.to(drift, {
+                timeScale: 1 + Math.min(velocity / 500, 2.5),
+                duration: 0.16,
+                ease: 'power2.out',
+                overwrite: true,
+              })
+              settle.restart(true)
+            },
+          })
+          const syncVisibility = () => {
+            if (document.hidden || !visibility.isActive) drift.pause()
+            else drift.play()
+          }
+          document.addEventListener('visibilitychange', syncVisibility)
+          syncVisibility()
+          ScrollTrigger.refresh()
+          return () => {
+            document.removeEventListener('visibilitychange', syncVisibility)
+            visibility.kill()
+            settle.kill()
+            gsap.killTweensOf(drift)
+            drift.kill()
+          }
+        }
+      }
+      ScrollTrigger.refresh()
     })
 
     return () => media.revert()
-  }, [caseStudy])
+  }, [caseStudy, rootSelector])
 
   return null
 }

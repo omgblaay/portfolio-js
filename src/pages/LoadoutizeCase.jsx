@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react'
 import Button from '../components/Button.jsx'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
+import LoadoutCardShowcase from '../components/LoadoutCardShowcase.jsx'
+import TechnologyNetwork from '../components/TechnologyNetwork.jsx'
 import { sitePath } from '../lib/paths.js'
 import { LuArrowUpRight } from 'react-icons/lu'
 
@@ -44,7 +46,19 @@ function LoadoutizeCase() {
           <p className="case-study-kicker">Independent product · UX case study · 2026</p>
           <h1 id="case-title">Loadoutize</h1>
           <p>A shareable home for gaming loadouts, connecting a creator’s build to the content where players discovered it.</p>
-          <Button href="https://loadoutize.com/" external className="case-study-product-button">Explore the product <LuArrowUpRight aria-hidden="true" /></Button>
+          <div className="case-study-hero-actions">
+            <Button href="https://loadoutize.com/" external>Explore the product <LuArrowUpRight aria-hidden="true" /></Button>
+            <Button href="https://www.figma.com/design/k7JJdO2la2uhtw4roh0ftj/Loadoutize-DS?node-id=0-1&p=f&t=G4FTAEdzdsqGx6js-0" external className="case-study-figma-button">
+              <svg className="figma-mark" viewBox="0 0 24 36" aria-hidden="true" focusable="false">
+                <path fill="#F24E1E" d="M6 0h6v12H6A6 6 0 0 1 6 0Z" />
+                <path fill="#FF7262" d="M12 0h6a6 6 0 0 1 0 12h-6Z" />
+                <path fill="#A259FF" d="M6 12h6v12H6a6 6 0 0 1 0-12Z" />
+                <circle fill="#1ABCFE" cx="18" cy="18" r="6" />
+                <path fill="#0ACF83" d="M6 24h6v6a6 6 0 1 1-6-6Z" />
+              </svg>
+              Figma design system <LuArrowUpRight aria-hidden="true" />
+            </Button>
+          </div>
         </div>
         <div className="case-study-hero-image"><img src={sitePath('media/loadoutize-cover.png')} alt="Loadoutize product shown on desktop and mobile" /></div>
         <dl className="case-study-facts">
@@ -98,8 +112,11 @@ function LoadoutizeCase() {
           <article className="case-study-screen"><div className="case-study-screen-copy"><span>Create</span><h3>Publish with structure.</h3><p>The builder guides creators through the loadout details and connects the result to their account.</p></div><img src={sitePath('media/loadoutize-builder.avif')} alt="Loadoutize creator and build interface" loading="lazy" /></article>
           <article className="case-study-screen"><div className="case-study-screen-copy"><span>Share</span><h3>Keep the answer together.</h3><p>The published build combines its configuration, creator, source video, and QR handoff in one place.</p></div><img src={sitePath('media/loadoutize-share.avif')} alt="Loadoutize build page with video and QR code" loading="lazy" /></article>
         </div>
+        <LoadoutCardShowcase />
         <div className="case-study-build"><p>I designed the interface system in Figma and carried the product into a working web MVP. The implementation uses React and TypeScript, with content and account services supporting the publishing flow.</p></div>
       </section>
+
+      <TechnologyNetwork slug="loadoutize" />
 
       <section className="case-study-section case-study-wide" id="outcome">
         <SectionHeading number="05" title="The MVP is built. The original question still needs testing." aside="Outcome and next steps" />

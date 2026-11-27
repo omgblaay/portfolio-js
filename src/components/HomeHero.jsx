@@ -28,6 +28,10 @@ export default function HomeHero() {
               <br />
               designer & developer.
             </h1>
+            <Button href="https://github.com/omgblaay/portfolio-js" external className="hero-portfolio-repo" aria-label="View this portfolio project on GitHub">
+              <FaGithub aria-hidden="true" />
+              View this project on GitHub
+            </Button>
           </div>
           <div className="hero-note">
             <p>

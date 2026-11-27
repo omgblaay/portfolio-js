@@ -1,0 +1,130 @@
+.technology-section { position: relative; }
+
+.technology-section__heading { margin: 0; }
+
+.technology-section__heading h2 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans Variable", Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.technology-network {
+  position: relative;
+  z-index: 1;
+  padding: clamp(24px, 3vw, 36px);
+  padding-bottom: clamp(64px, 6vw, 88px);
+  border: 1px solid #ffffff24;
+  border-radius: 20px;
+  background: none;
+}
+
+.technology-network__wires {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.technology-network__wire {
+  fill: none;
+  stroke: #ffffff28;
+  stroke-width: 1.4;
+}
+
+.technology-network__spark {
+  fill: none;
+  stroke: #d9d8ff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: .12 1;
+  filter: drop-shadow(0 0 5px #a6aaff);
+  animation: technology-trace 1.65s linear forwards;
+}
+
+.technology-network__nodes {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.technology-network__node {
+  position: relative;
+  display: grid;
+  flex: 0 0 72px;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid #ffffff42;
+  border-radius: 14px;
+  background: none;
+  transition: border-color .3s, transform .3s;
+}
+
+.technology-network__node.is-active,
+.technology-network__node:hover,
+.technology-network__node:focus-visible {
+  border-color: var(--node-color);
+  transform: translateY(-3px);
+}
+
+.technology-network__node:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+.technology-network__node img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.technology-network__tooltip {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: max-content;
+  max-width: 160px;
+  padding: 7px 10px;
+  border: 1px solid #ffffff38;
+  border-radius: 7px;
+  background: #202023;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 650;
+  line-height: 1.2;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity .18s, transform .18s;
+}
+
+.technology-network__node:hover .technology-network__tooltip,
+.technology-network__node:focus-visible .technology-network__tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes technology-trace {
+  0% { stroke-dashoffset: 1.1; opacity: 0; }
+  12%, 86% { opacity: 1; }
+  100% { stroke-dashoffset: -.12; opacity: 0; }
+}
+
+@media (max-width: 760px) {
+  .technology-section__heading h2 { font-size: .95rem; }
+  .technology-network { padding: 20px 16px 64px; }
+  .technology-network__nodes { gap: 12px; margin-top: 40px; }
+  .technology-network__node { flex-basis: 62px; width: 62px; height: 62px; }
+  .technology-network__node img { width: 30px; height: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-network__spark { animation: none; }
+  .technology-network__node, .technology-network__tooltip { transition: none; }
+}

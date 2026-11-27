@@ -1,4 +1,66 @@
 /* Case study */
+.case-drawer{position:fixed;inset:20px 0 0;z-index:100;overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;background:#101010;box-shadow:0 -24px 70px #0000004d;scrollbar-gutter:stable}
+.case-drawer.is-preparing{visibility:hidden;pointer-events:none}
+.case-drawer.is-entering{animation:case-drawer-enter .54s cubic-bezier(.16,1,.3,1) both}
+.case-drawer.is-closing{animation:case-drawer-exit .38s cubic-bezier(.7,0,.84,0) both;pointer-events:none}
+.case-drawer .site-header{display:none}
+.case-drawer .case-study-hero{padding-top:clamp(95px,8vw,135px)}
+.case-drawer.is-entering .case-study-hero-image{visibility:hidden}
+.case-drawer-close{position:fixed;top:38px;right:max(28px,calc((100vw - 1320px)/2));z-index:110;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid #ffffff38;border-radius:99px;background:#252525;color:#f5f5f5;box-shadow:0 8px 24px #00000050;cursor:pointer}
+.case-drawer-close:hover{background:#3a3a3a}
+.case-drawer-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.case-image-flight{position:fixed;z-index:120;overflow:hidden;pointer-events:none;background:#242424;box-shadow:0 22px 55px #00000055;will-change:left,top,width,height,border-radius}
+.case-image-flight img{width:100%;height:100%;max-width:none;object-fit:cover}
+.is-project-transition-source img{opacity:0}
+@keyframes case-drawer-enter{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
+@keyframes case-drawer-exit{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,100%,0)}}
+@media(max-width:600px){.case-drawer{inset:8px 0 0;border-radius:18px 18px 0 0}.case-drawer-close{top:22px;right:18px}.case-drawer .case-study-hero{padding-top:100px}}
+@media(prefers-reduced-motion:reduce){.case-drawer.is-entering,.case-drawer.is-closing{animation:none}}
+/* LetterBox case study */
+.letterbox-case .case-study-intro h1{max-width:12ch;font-size:clamp(3.2rem,5.15vw,5.8rem);line-height:1.02;letter-spacing:-.035em}
+.letterbox-case .case-study-hero-image{aspect-ratio:1.18;background:#d9dce4}
+.letterbox-case .case-study-hero-image img{object-position:center}
+.letterbox-image{margin:0;overflow:hidden}
+.letterbox-image img{display:block;width:100%;height:auto;border-radius:20px}
+.letterbox-image figcaption{margin-top:12px;color:#a9a9a9;font-size:.82rem;line-height:1.4}
+/* LetterBox's editorial layout keeps the original project imagery in view. */
+.letterbox-case .case-study-hero-image img{width:100%;height:100%;object-fit:cover}
+.letterbox-case .case-study-heading{grid-template-columns:minmax(0,1fr) minmax(190px,.28fr);gap:35px}
+.letterbox-case .case-study-heading h2{max-width:20ch;line-height:1.08;letter-spacing:-.03em}
+.letterbox-case .case-study-heading>p{align-self:end}
+.letterbox-case .case-study-number{display:none}
+.letterbox-lede{max-width:78ch;margin-left:auto}
+.letterbox-lede p{margin:0 0 20px;color:#cecece;font-size:clamp(1.14rem,1.6vw,1.5rem);line-height:1.6}
+.letterbox-lede p:first-child{color:#f0f0f0}
+.letterbox-process{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,80px);padding:26px 0 0;border-top:1px solid #ffffff3a}
+.letterbox-process span,.letterbox-features span{color:#a7a7a7;font-size:.78rem;font-weight:700}
+.letterbox-process h3{max-width:18ch;margin:25px 0 16px;font-size:clamp(1.65rem,2.4vw,2.7rem);line-height:1.14;letter-spacing:-.025em}
+.letterbox-process p,.letterbox-features p{max-width:50ch;margin:0;color:#bdbdbd;font-size:1rem;line-height:1.6}
+.letterbox-case .letterbox-image{margin-top:clamp(42px,6vw,84px)}
+.letterbox-case .letterbox-image img{aspect-ratio:16/9;object-fit:cover}
+.letterbox-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px 50px;padding-top:26px;border-top:1px solid #ffffff3a}
+.letterbox-features h3{margin:16px 0 9px;font-size:clamp(1.4rem,2vw,2rem);line-height:1.15;letter-spacing:-.02em}
+.letterbox-testing{display:grid;grid-template-columns:minmax(180px,.33fr) minmax(0,.67fr);gap:clamp(30px,6vw,90px);align-items:start}
+.letterbox-testing-count{display:flex;flex-direction:column;gap:12px}
+.letterbox-testing-count strong{font-size:clamp(4.5rem,9vw,9rem);font-weight:600;line-height:.85;letter-spacing:-.04em}
+.letterbox-testing-count span{max-width:23ch;color:#aaa;font-size:.9rem;line-height:1.5}
+.letterbox-testing p,.letterbox-testing li{color:#c9c9c9;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.65}
+.letterbox-testing p{margin:0 0 14px}
+.letterbox-testing ul{margin:0;padding-left:1.2em}
+.letterbox-case .letterbox-image-map img{max-height:500px;object-fit:contain;background:#e7e7e7}
+@media(max-width:760px){.letterbox-case .case-study-intro h1{font-size:clamp(2.7rem,10vw,4rem)}}
+@media(max-width:760px){.letterbox-case .case-study-heading{grid-template-columns:1fr;gap:14px}.letterbox-case .case-study-heading>p{grid-column:auto}.letterbox-process,.letterbox-testing{grid-template-columns:1fr}.letterbox-features{grid-template-columns:1fr 1fr;gap:30px 24px}.letterbox-testing-count strong{font-size:5rem}.letterbox-case .letterbox-image img{aspect-ratio:1.25}}
+@media(max-width:520px){.letterbox-features{grid-template-columns:1fr}.letterbox-case .case-study-hero-actions{gap:8px}.letterbox-case .case-study-hero-actions .ui-button{font-size:.78rem}}
+.letterbox-case .letterbox-hero{display:block}
+.letterbox-case .letterbox-hero .case-study-intro{max-width:880px}
+.letterbox-case .letterbox-hero .case-study-hero-image{aspect-ratio:16/9;margin-top:clamp(48px,6vw,84px);border-radius:24px;box-shadow:none}
+.letterbox-case .letterbox-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.letterbox-case .letterbox-steps span{color:#aaa;font-size:.78rem;font-weight:700}
+.letterbox-case .letterbox-steps h3{max-width:18ch;margin:25px 0 15px;font-size:clamp(1.65rem,2.4vw,2.7rem);line-height:1.14;letter-spacing:-.025em}
+.letterbox-case .letterbox-steps p{max-width:50ch;margin:0;color:#c6c6c6;font-size:1rem;line-height:1.6}
+.letterbox-case .letterbox-image-map a{display:block;border-radius:20px;overflow:hidden}
+.letterbox-case .letterbox-image-map a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:760px){.letterbox-case .letterbox-steps{grid-template-columns:1fr}.letterbox-case .letterbox-hero .case-study-hero-image{aspect-ratio:1.25;border-radius:18px}}
 .case-study{background:#101010;color:#f0f0f0}
 .case-study-wide{width:min(1320px,calc(100% - 96px));margin-inline:auto}
 .case-study main{padding-top:0}
@@ -11,6 +73,16 @@
 .case-study-text-link:hover{color:#999999;border-color:#999999}
 .case-study-hero-image{overflow:hidden;aspect-ratio:1.18;border-radius:32px;background:#242424;box-shadow:0 34px 90px #00000077,inset 0 1px #ffffff44}
 .case-study-hero-image img{width:100%;height:100%;object-fit:cover}
+.case-study-media{position:relative;margin:0;overflow:hidden;background:#242424}
+.case-study-media>img{width:100%;height:100%;object-fit:cover}
+.case-study-media figcaption{position:absolute;right:24px;bottom:24px;left:24px;display:flex;flex-direction:column;gap:8px;padding:20px 22px;border-radius:12px;background:#161616e8;color:#e7e7e7;font-size:.94rem;line-height:1.45}
+.case-study-media figcaption span{color:#aaa;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.case-study-draft-copy{max-width:74ch;margin-left:70px}
+.case-study-draft-copy>p:first-child{margin:0 0 24px;color:#e5e5e5;font-size:clamp(1.2rem,1.7vw,1.65rem);line-height:1.5}
+.case-study-draft-prompt{margin:0;padding:20px 0;border-top:1px solid #ffffff39;color:#aaa;font-size:1rem;line-height:1.55}
+.case-study-draft-media{width:calc(100% - 70px);max-width:960px;aspect-ratio:16/9;margin:42px 0 0 70px;border-radius:24px}
+@media(max-width:900px){.case-study-draft-copy{margin-left:56px}.case-study-draft-media{width:calc(100% - 56px);margin-left:56px}}
+@media(max-width:600px){.case-study-draft-copy{margin-left:0}.case-study-draft-media{width:100%;margin-left:0;border-radius:18px}.case-study-media figcaption{right:14px;bottom:14px;left:14px;padding:14px 16px;font-size:.82rem}}
 .case-study-facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px;margin:clamp(35px,5vw,80px) 0 0;padding:30px 0 50px;border-bottom:1px solid #ffffff34}
 .case-study-facts div{min-width:0}
 .case-study-facts dt{margin-bottom:11px;color:#a5a5a5;font-size:.71rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
