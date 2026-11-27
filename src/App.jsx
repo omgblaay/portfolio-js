@@ -9,7 +9,56 @@ import { getCaseStudySlug, isCaseStudyPath } from './lib/paths.js'
 import { projects } from './data/portfolio.js'
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const caseTitle = (slug) => `${projects.find((project) => project.slug === slug)?.name || 'Project'} — Case Study`
+const portfolioTitle = 'Krystian Błaszczyk — Design & Development'
+const setMeta = (key, value, property = 'name') => {
+  let element = document.head.querySelector(`meta[${property}="${key}"]`)
+  if (!element) {
+    element = document.createElement('meta')
+    element.setAttribute(property, key)
+    document.head.append(element)
+  }
+  element.setAttribute('content', value)
+}
+const updateCaseMetadata = (slug) => {
+  const project = projects.find((item) => item.slug === slug)
+  if (!project) return
+  const title = `${project.name} case study — Krystian Błaszczyk`
+  const url = `${window.location.origin}${window.location.pathname}`
+  const image = new URL(project.image, window.location.origin).href
+  document.title = title
+  setMeta('description', project.description)
+  setMeta('og:type', 'article', 'property')
+  setMeta('og:title', title, 'property')
+  setMeta('og:description', project.description, 'property')
+  setMeta('og:url', url, 'property')
+  setMeta('og:image', image, 'property')
+  setMeta('twitter:card', 'summary_large_image')
+  setMeta('twitter:title', title)
+  setMeta('twitter:description', project.description)
+  setMeta('twitter:image', image)
+  let canonical = document.head.querySelector('link[rel="canonical"]')
+  if (!canonical) {
+    canonical = document.createElement('link')
+    canonical.rel = 'canonical'
+    document.head.append(canonical)
+  }
+  canonical.href = url
+}
+const resetCaseMetadata = () => {
+  document.title = portfolioTitle
+  const image = new URL(`${import.meta.env.BASE_URL}meta-image.png`, window.location.origin).href
+  setMeta('description', 'Krystian Blaszczyk is a UI/UX designer and developer building thoughtful digital products, design systems, and Webflow experiences.')
+  setMeta('og:type', 'website', 'property')
+  setMeta('og:title', portfolioTitle, 'property')
+  setMeta('og:description', 'UI/UX design and development for thoughtful digital products, systems, and web experiences.', 'property')
+  setMeta('og:url', window.location.origin, 'property')
+  setMeta('og:image', image, 'property')
+  setMeta('twitter:card', 'summary_large_image')
+  setMeta('twitter:title', portfolioTitle)
+  setMeta('twitter:description', 'UI/UX design and development for thoughtful digital products, systems, and web experiences.')
+  setMeta('twitter:image', image)
+  document.head.querySelector('link[rel="canonical"]')?.remove()
+}
 const CasePage = ({ slug }) => slug === 'loadoutize' ? <LoadoutizeCase /> : slug === 'letterbox' ? <LetterboxCase /> : <ProjectCase slug={slug} />
 
 export default function App() {
@@ -40,14 +89,15 @@ export default function App() {
       const slug = getCaseStudySlug(window.location.pathname)
       if (slug) setActiveSlug(slug)
       setDrawerStage((current) => slug ? 'open' : current ? 'closing' : null)
-      document.title = slug ? caseTitle(slug) : 'Krystian Błaszczyk — Portfolio'
+      if (slug) updateCaseMetadata(slug)
+      else resetCaseMetadata()
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [directCase])
 
   useEffect(() => {
-    if (directCase && activeSlug) document.title = caseTitle(activeSlug)
+    if (directCase && activeSlug) updateCaseMetadata(activeSlug)
   }, [activeSlug, directCase])
 
   useEffect(() => {
@@ -138,7 +188,7 @@ export default function App() {
     sourceRef.current = link.querySelector('.hero-feature-image, .work-image')
     const slug = getCaseStudySlug(new URL(link.href).pathname)
     window.history.pushState({ caseDrawer: true }, '', link.href)
-    document.title = caseTitle(slug)
+    updateCaseMetadata(slug)
     setActiveSlug(slug)
     setDrawerStage('preparing')
   }
