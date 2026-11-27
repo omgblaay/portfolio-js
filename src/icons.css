@@ -1,0 +1,12 @@
+.ui-button svg{width:16px;height:16px;flex:none}
+.ui-button .ui-button__dot svg{width:14px;height:14px}
+.hero-note>a:not(.ui-button),
+.hero-bottomline a,
+.work-text-link,
+.footer-socials a,
+.footer-bottom a{display:inline-flex;align-items:center;gap:7px}
+.hero-note>a svg,.hero-bottomline a svg,.work-text-link svg,.footer-bottom a svg{width:16px;height:16px;flex:none}
+.footer-socials a svg{width:16px;height:16px;flex:none}
+.footer-socials a svg:last-child{width:14px;height:14px}
+.tool-arrow svg{display:inline-block;width:21px;height:21px;vertical-align:middle}
+.case-study-next>svg{align-self:center;width:2.5rem;height:2.5rem}

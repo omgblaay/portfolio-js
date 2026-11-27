@@ -1,3 +1,5 @@
 node_modules/
 dist/
 .DS_Store
+# Local Saans trial files are licensed for internal preview only.
+public/media/saans-trial-*.woff2

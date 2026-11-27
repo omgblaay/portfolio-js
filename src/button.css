@@ -1,0 +1,90 @@
+/* Rounded dot-to-arrow buttons inspired by Columba's navigation controls. */
+.ui-button,
+.header-links .ui-button,
+.hero-social-links .ui-button{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:48px;
+  padding:11px 19px 11px 39px;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:#dedede;
+  color:#111111;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  filter:none;
+  text-shadow:none;
+  font:600 .88rem/1.25 "Plus Jakarta Sans Variable",Arial,Helvetica,sans-serif;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+  overflow:hidden;
+  transition:background-color .45s cubic-bezier(.165,.84,.44,1),color .45s cubic-bezier(.165,.84,.44,1),padding .45s cubic-bezier(.165,.84,.44,1);
+}
+.ui-button__label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px}
+.ui-button__dot{
+  position:absolute;
+  left:16px;
+  top:50%;
+  display:grid;
+  place-items:center;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:currentColor;
+  transform:translate3d(var(--button-dot-x,0px),calc(-50% + var(--button-dot-y,0px)),0);
+  transition:left .45s cubic-bezier(.165,.84,.44,1),width .45s cubic-bezier(.165,.84,.44,1),height .45s cubic-bezier(.165,.84,.44,1),transform .18s ease-out;
+}
+.ui-button__dot svg{width:14px;height:14px;color:#111111;opacity:0;transform:translateX(-10px);transition:opacity .2s ease,transform .45s cubic-bezier(.165,.84,.44,1)}
+.ui-button:hover,
+.header-links .ui-button:hover,
+.hero-social-links .ui-button:hover,
+.hero-feature:hover .hero-feature-button{
+  padding-left:47px;
+  border-color:#555555;
+  background:#111111;
+  color:#ffffff;
+  box-shadow:none;
+  filter:none;
+  transform:none;
+}
+.ui-button:hover .ui-button__dot,
+.hero-feature:hover .hero-feature-button .ui-button__dot{left:9px;width:29px;height:29px}
+.ui-button:hover .ui-button__dot svg,
+.hero-feature:hover .hero-feature-button .ui-button__dot svg{opacity:1;transform:translateX(0)}
+.ui-button:active,.header-links .ui-button:active,.hero-social-links .ui-button:active{background:#333333;transform:none}
+.header-links .ui-button{margin-left:12px;background:#dedede}
+.site-header .menu-toggle{display:none;padding:10px 17px}
+.menu-toggle .ui-button__dot{display:none}
+.menu-toggle:hover,.site-header .menu-toggle:hover{padding-left:17px}
+.hero-social-links .ui-button{min-height:48px}
+.hero-feature-button{align-self:flex-start}
+.case-study-product-button{margin-top:24px}
+
+/* Plus Jakarta Sans Semibold softens the portfolio's display typography. */
+h1,h2,h3,h4,
+.hero-headline h1,
+.section-heading h2,.about-heading h2,
+.work-meta h3,.tool-card h3,
+.about-copy h3,.experience-label h3,.stack-card h3,
+.footer-main h2,.hero-feature-copy strong,
+.case-study h1,.case-study h2,.case-study h3,.case-study-next strong{font-weight:600}
+.hero-identity strong,.work-project-name{font-weight:700}
+
+@media(max-width:760px){
+  .site-header .menu-toggle{display:inline-flex}
+  .header-links .ui-button{width:100%;margin:8px 0 0}
+}
+@media(hover:none){
+  .ui-button:hover,.header-links .ui-button:hover,.hero-social-links .ui-button:hover{padding-left:39px;border-color:transparent;background:#dedede;color:#111111}
+  .header-links .ui-button:hover{background:#dedede}
+  .menu-toggle:hover,.site-header .menu-toggle:hover{padding-left:17px}
+  .ui-button:hover .ui-button__dot{left:16px;width:5px;height:5px}
+  .ui-button:hover .ui-button__dot svg{opacity:0;transform:translateX(-10px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ui-button,.header-links .ui-button,.hero-social-links .ui-button,.ui-button__dot,.ui-button__dot svg{transition:none}
+}
