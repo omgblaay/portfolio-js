@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import Button from './Button.jsx'
+import Button from '../components/Button.jsx'
+import Header from '../components/Header.jsx'
+import Footer from '../components/Footer.jsx'
+import { sitePath } from '../lib/paths.js'
 import { LuArrowUpRight } from 'react-icons/lu'
-import './case-study.css'
 
 const sections = [
   ['Context', 'context'],
@@ -19,7 +21,7 @@ function SectionHeading({ number, title, aside }) {
   </div>
 }
 
-function LoadoutizeCase({ Header, Footer }) {
+function LoadoutizeCase() {
   const [active, setActive] = useState('context')
 
   useEffect(() => {
@@ -44,7 +46,7 @@ function LoadoutizeCase({ Header, Footer }) {
           <p>A shareable home for gaming loadouts, connecting a creator’s build to the content where players discovered it.</p>
           <Button href="https://loadoutize.com/" external className="case-study-product-button">Explore the product <LuArrowUpRight aria-hidden="true" /></Button>
         </div>
-        <div className="case-study-hero-image"><img src="/media/loadoutize-cover.png" alt="Loadoutize product shown on desktop and mobile" /></div>
+        <div className="case-study-hero-image"><img src={sitePath('media/loadoutize-cover.png')} alt="Loadoutize product shown on desktop and mobile" /></div>
         <dl className="case-study-facts">
           <div><dt>Project</dt><dd>Self-initiated product</dd></div>
           <div><dt>My role</dt><dd>Product design and development</dd></div>
@@ -92,9 +94,9 @@ function LoadoutizeCase({ Header, Footer }) {
       <section className="case-study-section case-study-wide" id="product">
         <SectionHeading number="04" title="Three moments make the build usable." aside="The delivered experience" />
         <div className="case-study-screens">
-          <article className="case-study-screen"><div className="case-study-screen-copy"><span>Discover</span><h3>Compare before opening.</h3><p>Build previews expose weapon and setup cues, helping players decide which result is relevant.</p></div><img src="/media/loadoutize-explore.avif" alt="Loadoutize browse interface with build previews" loading="lazy" /></article>
-          <article className="case-study-screen"><div className="case-study-screen-copy"><span>Create</span><h3>Publish with structure.</h3><p>The builder guides creators through the loadout details and connects the result to their account.</p></div><img src="/media/loadoutize-builder.avif" alt="Loadoutize creator and build interface" loading="lazy" /></article>
-          <article className="case-study-screen"><div className="case-study-screen-copy"><span>Share</span><h3>Keep the answer together.</h3><p>The published build combines its configuration, creator, source video, and QR handoff in one place.</p></div><img src="/media/loadoutize-share.avif" alt="Loadoutize build page with video and QR code" loading="lazy" /></article>
+          <article className="case-study-screen"><div className="case-study-screen-copy"><span>Discover</span><h3>Compare before opening.</h3><p>Build previews expose weapon and setup cues, helping players decide which result is relevant.</p></div><img src={sitePath('media/loadoutize-explore.avif')} alt="Loadoutize browse interface with build previews" loading="lazy" /></article>
+          <article className="case-study-screen"><div className="case-study-screen-copy"><span>Create</span><h3>Publish with structure.</h3><p>The builder guides creators through the loadout details and connects the result to their account.</p></div><img src={sitePath('media/loadoutize-builder.avif')} alt="Loadoutize creator and build interface" loading="lazy" /></article>
+          <article className="case-study-screen"><div className="case-study-screen-copy"><span>Share</span><h3>Keep the answer together.</h3><p>The published build combines its configuration, creator, source video, and QR handoff in one place.</p></div><img src={sitePath('media/loadoutize-share.avif')} alt="Loadoutize build page with video and QR code" loading="lazy" /></article>
         </div>
         <div className="case-study-build"><p>I designed the interface system in Figma and carried the product into a working web MVP. The implementation uses React and TypeScript, with content and account services supporting the publishing flow.</p></div>
       </section>
@@ -107,7 +109,7 @@ function LoadoutizeCase({ Header, Footer }) {
         </div>
       </section>
 
-      <a className="case-study-next case-study-wide" href="/#selected-work"><span>Continue exploring</span><strong>Back to selected work</strong><LuArrowUpRight aria-hidden="true" /></a>
+      <a className="case-study-next case-study-wide" href={`${sitePath()}#selected-work`}><span>Continue exploring</span><strong>Back to selected work</strong><LuArrowUpRight aria-hidden="true" /></a>
     </main>
     <Footer />
     <nav className="case-index" aria-label="Case study sections"><div className="case-index-inner">{sections.map(([label, id]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>)}</div></nav>

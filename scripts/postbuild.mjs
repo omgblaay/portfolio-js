@@ -5,3 +5,5 @@ for (const path of ['loadoutize', 'ldtize']) {
   await mkdir(directory, { recursive: true })
   await copyFile(new URL('../dist/index.html', import.meta.url), new URL('index.html', directory))
 }
+
+await copyFile(new URL('../dist/index.html', import.meta.url), new URL('../dist/404.html', import.meta.url))

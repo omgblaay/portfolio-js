@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import './work-transition.css'
 
 const TILE_COUNT = 320
 const makeRanks = (columns, rows) => {

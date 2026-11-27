@@ -1,0 +1,102 @@
+import { FaDribbble, FaGithub, FaLinkedinIn } from 'react-icons/fa6'
+import { LuArrowDown, LuArrowUpRight } from 'react-icons/lu'
+import Button from './Button.jsx'
+import HeroParticles from './HeroParticles.jsx'
+import { sitePath } from '../lib/paths.js'
+
+export default function HomeHero() {
+  return (
+    <section id="hero" className="home-hero">
+      <div className="container-shell hero-content">
+        {/* <div className="hero-topline">
+          <p className="hero-intro">
+            Design + development <span>/ portfolio</span>
+          </p>
+          <span className="availability">
+            <i /> Available for selected projects
+          </span>
+        </div> */}
+        <div className="hero-headline">
+          <HeroParticles />
+          <div className="hero-title-block">
+            <div className="hero-identity">
+              <strong>Krystian Błaszczyk</strong>
+              <span>UX / Product / Front-end</span>
+            </div>
+            <h1>
+              AI-native product
+              <br />
+              designer & developer.
+            </h1>
+          </div>
+          <div className="hero-note">
+            <p>
+              I turn complex ideas into clear product interfaces, then build
+              them for the web.
+            </p>
+            <a href="#about-me">
+              More about me <LuArrowUpRight aria-hidden="true" />
+            </a>
+            <div className="hero-social-links">
+              <Button href="https://linkedin.com/in/sovadzn/" external>
+                <FaLinkedinIn aria-hidden="true" />
+                LinkedIn
+              </Button>
+              <Button href="https://dribbble.com/sowaa" external>
+                <FaDribbble aria-hidden="true" />
+                Dribbble
+              </Button>
+              <Button href="https://github.com/omgblaay" external>
+                <FaGithub aria-hidden="true" />
+                GitHub
+              </Button>
+            </div>
+          </div>
+        </div>
+        <a
+          className="hero-feature"
+          href={sitePath("project/loadoutize/")}
+          aria-label="View Loadoutize case study"
+        >
+          <div className="hero-feature-image">
+            <img
+              src={sitePath("media/loadoutize-cover.png")}
+              alt="Loadoutize product on desktop and mobile"
+              fetchPriority="high"
+            />
+            <span className="work-card-launch" aria-hidden="true">
+              <LuArrowUpRight />
+            </span>
+          </div>
+          <div className="hero-feature-copy">
+            <div className="hero-feature-meta">
+              <span className="hero-feature-name">Loadoutize</span>
+              <span className="hero-feature-year">2026</span>
+            </div>
+            <div className="hero-feature-tags">
+              <span>Product design</span>
+              <span>Development</span>
+            </div>
+            <div className="hero-feature-details">
+              <span className="hero-feature-index">Featured project / 01</span>
+              <h2>Designed and built the product from concept to MVP.</h2>
+              <p>
+                A Modern Warfare 4 platform for exploring, creating, and sharing
+                loadouts.
+              </p>
+              <span className="hero-feature-link">
+                Read the case study <LuArrowUpRight aria-hidden="true" />
+              </span>
+            </div>
+          </div>
+        </a>
+        <div className="hero-bottomline">
+          <span>Selected work, 2022—2026</span>
+          <a href="#selected-work">
+            All projects <LuArrowDown aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,5 +1,9 @@
 import { useEffect, useRef } from 'react'
-import './hero-particles.css'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { sitePath } from '../lib/paths.js'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const W = 480
 const H = 400
@@ -65,6 +69,7 @@ function homes(shape, logo) {
 
 export default function HeroParticles() {
   const canvasRef = useRef(null)
+  const scrollRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -82,6 +87,30 @@ export default function HeroParticles() {
     let previous = 0
     let disposed = false
     const logo = new Image()
+    const motion = gsap.matchMedia()
+
+    const animateLogo = () => {
+      motion.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from(canvas, {
+          opacity: 0,
+          scale: 0.65,
+          y: 26,
+          duration: 1.35,
+          ease: 'elastic.out(1, 0.68)',
+          clearProps: 'opacity,transform',
+        })
+        gsap.to(scrollRef.current, {
+          y: -48,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.home-hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        })
+      })
+    }
 
     const draw = () => {
       ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0)
@@ -188,14 +217,19 @@ export default function HeroParticles() {
       }
     }
 
-    logo.onload = () => { if (!disposed) become('Logo') }
-    logo.src = '/media/logo.svg'
+    logo.onload = () => {
+      if (disposed) return
+      become('Logo')
+      animateLogo()
+    }
+    logo.src = sitePath('media/logo.svg')
     canvas.addEventListener('pointermove', move)
     canvas.addEventListener('pointerleave', leave)
     canvas.addEventListener('pointerdown', press)
     canvas.addEventListener('keydown', keydown)
     return () => {
       disposed = true
+      motion.revert()
       logo.onload = null
       cancelAnimationFrame(frame)
       canvas.removeEventListener('pointermove', move)
@@ -205,5 +239,5 @@ export default function HeroParticles() {
     }
   }, [])
 
-  return <canvas ref={canvasRef} className="hero-particles" role="button" tabIndex={0} aria-label="Interactive particle logo. Move over it to scatter the dots; press to change its shape." />
+  return <div className="hero-particles-position"><div className="hero-particles-scroll" ref={scrollRef}><canvas ref={canvasRef} className="hero-particles" role="button" tabIndex={0} aria-label="Interactive particle logo. Move over it to scatter the dots; press to change its shape." /></div></div>
 }
