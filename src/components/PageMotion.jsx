@@ -74,13 +74,25 @@ export default function PageMotion({ caseStudy, rootSelector }) {
       })
 
       const flow = caseStudy && root.querySelector('.case-study-flow')
-      const flowTrigger = flow ? ScrollTrigger.create({
+      let flowTrigger = null
+      const syncFlow = () => {
+        if (flowTrigger?.isActive && !document.hidden) flow.classList.add('is-sweeping')
+        else flow?.classList.remove('is-sweeping')
+      }
+      flowTrigger = flow ? ScrollTrigger.create({
         trigger: flow,
         scroller,
-        start: 'top 78%',
-        once: true,
-        onEnter: () => flow.classList.add('is-sweeping'),
+        start: 'top bottom',
+        end: 'bottom top',
+        onEnter: syncFlow,
+        onEnterBack: syncFlow,
+        onLeave: syncFlow,
+        onLeaveBack: syncFlow,
       }) : null
+      if (flow) {
+        document.addEventListener('visibilitychange', syncFlow)
+        syncFlow()
+      }
 
       const stage = caseStudy && root.querySelector('.loadout-card-feature__stage')
       const columns = stage ? Array.from(stage.querySelectorAll('.loadout-card-feature__column')) : []
@@ -150,6 +162,7 @@ export default function PageMotion({ caseStudy, rootSelector }) {
       return () => {
         flowTrigger?.kill()
         flow?.classList.remove('is-sweeping')
+        if (flow) document.removeEventListener('visibilitychange', syncFlow)
         cleanupCards()
       }
     })
