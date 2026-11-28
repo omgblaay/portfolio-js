@@ -83,7 +83,11 @@ export default function LoadoutCardShowcase() {
   return <div className="loadout-card-feature">
     <div className="loadout-card-feature__stage" role="group" aria-label="Four example Loadoutize cards">
       <div className="loadout-card-feature__wall">
-        {Array.from({ length: 3 }, (_, row) => cards.map((card) => <LoadoutCard key={`${card.weapon}-${row}`} card={card} decorative={row !== 1} />))}
+        <div className="loadout-card-feature__track">
+          {cards.map((card) => <div className="loadout-card-feature__column" key={card.weapon}>
+            {Array.from({ length: 5 }, (_, row) => <LoadoutCard key={`${card.weapon}-${row}`} card={card} decorative={row !== 2} />)}
+          </div>)}
+        </div>
       </div>
       <div className="loadout-card-feature__veil" aria-hidden="true" />
       <div className="loadout-card-feature__copy">

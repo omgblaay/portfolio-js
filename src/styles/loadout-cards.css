@@ -16,14 +16,23 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  display: grid;
-  grid-template-columns: repeat(4, 280px);
-  grid-auto-rows: 377px;
-  gap: 20px;
   width: max-content;
   transform: translate(-50%, -50%) perspective(1400px) rotateX(36deg) rotate(-28deg) scale(1.16);
   transform-origin: center;
   pointer-events: none
+}
+
+.loadout-card-feature__track {
+  display: grid;
+  grid-template-columns: repeat(4, 280px);
+  gap: 20px;
+  width: max-content
+}
+
+.loadout-card-feature__column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px
 }
 
 .loadout-card-feature__veil {
@@ -259,10 +268,16 @@
     border-radius: 22px
   }
 
-  .loadout-card-feature__wall {
+  .loadout-card-feature__track {
     grid-template-columns: repeat(4, 240px);
-    grid-auto-rows: 330px;
-    gap: 16px;
+    gap: 16px
+  }
+
+  .loadout-card-feature__column {
+    gap: 16px
+  }
+
+  .loadout-card-feature__wall {
     transform: translate(-50%, -50%) perspective(1100px) rotateX(30deg) rotate(-28deg) scale(.84)
   }
 

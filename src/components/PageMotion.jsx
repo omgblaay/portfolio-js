@@ -82,10 +82,75 @@ export default function PageMotion({ caseStudy, rootSelector }) {
         onEnter: () => flow.classList.add('is-sweeping'),
       }) : null
 
+      const stage = caseStudy && root.querySelector('.loadout-card-feature__stage')
+      const columns = stage ? Array.from(stage.querySelectorAll('.loadout-card-feature__column')) : []
+      let cleanupCards = () => {}
+      if (columns.length === 4) {
+        const rowPitch = (column) => column.children[1]?.offsetTop - column.children[0]?.offsetTop || 397
+        const drift = gsap.timeline({ paused: true, repeat: -1 })
+        columns.forEach((column, index) => {
+          drift.fromTo(column, { y: 0 }, {
+            y: () => (index % 2 === 0 ? -1 : 1) * rowPitch(column),
+            duration: 14,
+            ease: 'none',
+          }, 0)
+        })
+        const settle = gsap.delayedCall(0.12, () => {
+          gsap.to(drift, { timeScale: 1, duration: 1.1, ease: 'power2.out', overwrite: true })
+        }).pause()
+        const pauseDrift = () => {
+          settle.pause()
+          gsap.killTweensOf(drift)
+          drift.timeScale(1).pause()
+        }
+        const visibility = ScrollTrigger.create({
+          trigger: stage,
+          scroller,
+          start: 'top bottom',
+          end: 'bottom top',
+          onEnter: () => { if (!document.hidden) drift.play() },
+          onEnterBack: () => { if (!document.hidden) drift.play() },
+          onLeave: pauseDrift,
+          onLeaveBack: pauseDrift,
+          onUpdate: (self) => {
+            const velocity = Math.abs(self.getVelocity())
+            if (!self.isActive || document.hidden || velocity < 100) return
+            gsap.to(drift, {
+              timeScale: Math.min(4, 1 + velocity / 400),
+              duration: 0.12,
+              ease: 'power2.out',
+              overwrite: true,
+            })
+            settle.restart(true)
+          },
+        })
+        const syncVisibility = () => {
+          if (document.hidden || !visibility.isActive) pauseDrift()
+          else drift.play()
+        }
+        const syncRowPitch = () => {
+          const progress = drift.progress()
+          drift.invalidate().progress(progress)
+        }
+        document.addEventListener('visibilitychange', syncVisibility)
+        window.addEventListener('resize', syncRowPitch)
+        syncVisibility()
+        cleanupCards = () => {
+          document.removeEventListener('visibilitychange', syncVisibility)
+          window.removeEventListener('resize', syncRowPitch)
+          visibility.kill()
+          settle.kill()
+          gsap.killTweensOf(drift)
+          drift.kill()
+          gsap.set(columns, { clearProps: 'transform' })
+        }
+      }
+
       ScrollTrigger.refresh()
       return () => {
         flowTrigger?.kill()
         flow?.classList.remove('is-sweeping')
+        cleanupCards()
       }
     })
 

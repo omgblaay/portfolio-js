@@ -269,8 +269,8 @@ function LoadoutizeCase() {
                 </p>
               </div>
               <img
-                src={sitePath("media/loadoutize-explore.avif")}
-                alt="Loadoutize browse interface with build previews"
+                src={sitePath("media/loadoutize-discover-cards.png")}
+                alt="Loadoutize discovery cards showing weapon builds, ratings, and attachments"
                 loading="lazy"
               />
             </article>
@@ -299,8 +299,8 @@ function LoadoutizeCase() {
                 </p>
               </div>
               <img
-                src={sitePath("media/loadoutize-share.avif")}
-                alt="Loadoutize build page with video and QR code"
+                src={sitePath("media/loadoutize-share-build.png")}
+                alt="Published Loadoutize build with weapon attachments, game code, and sharing details"
                 loading="lazy"
               />
             </article>
