@@ -1327,7 +1327,7 @@ h1, h2, h3, h4 {
   display: block
 }
 
-.stack-tags span {
+.stack-tags>span {
   display: block;
   padding: 7px 0;
   border: 0;
@@ -1643,7 +1643,7 @@ h1, h2, h3, h4 {
     margin-bottom: 15px
   }
 
-  .stack-tags span {
+  .stack-tags>span {
     font-size: .85rem;
     padding: 5px 0
   }
@@ -2102,7 +2102,7 @@ html {
   border-top: 0
 }
 
-.stack-tags span {
+.stack-tags>span {
   font-size: 1rem
 }
 
@@ -3225,8 +3225,39 @@ html {
   box-shadow: none
 }
 
-.stack-tags span {
+.stack-tags>span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
   color: #505050
+}
+
+.stack-tag-icons {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  width: 30px;
+  color: #202020
+}
+
+.stack-tag-icons svg,
+.stack-tag-icons img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  object-fit: contain
+}
+
+.stack-tag-icons img {
+  filter: grayscale(1) brightness(0)
+}
+
+.stack-tag-icons--paired svg {
+  width: 14px;
+  height: 14px
 }
 
 

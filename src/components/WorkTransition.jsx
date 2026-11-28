@@ -36,7 +36,7 @@ export default function WorkTransition({ from = '#e9e9e9', to = '#101010' }) {
     const update = () => {
       frame = 0
       const bounds = section.getBoundingClientRect()
-      const startLine = window.innerHeight * .55
+      const startLine = window.innerHeight * .9
       const endLine = window.innerHeight * .24 - bounds.height
       const progress = clamp((startLine - bounds.top) / (startLine - endLine))
       if (Math.abs(progress - lastProgress) < .001) return
