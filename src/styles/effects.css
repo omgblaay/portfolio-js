@@ -19,12 +19,11 @@
 /* LetterBox case study */
 .letterbox-case .case-study-intro h1{max-width:12ch;font-size:clamp(3.2rem,5.15vw,5.8rem);line-height:1.02;letter-spacing:-.035em}
 .letterbox-case .case-study-hero-image{aspect-ratio:1.18;background:#d9dce4}
-.letterbox-case .case-study-hero-image img{object-position:center}
 .letterbox-image{margin:0;overflow:hidden}
 .letterbox-image img{display:block;width:100%;height:auto;border-radius:20px}
 .letterbox-image figcaption{margin-top:12px;color:#a9a9a9;font-size:.82rem;line-height:1.4}
 /* LetterBox's editorial layout keeps the original project imagery in view. */
-.letterbox-case .case-study-hero-image img{width:100%;height:100%;object-fit:cover}
+.letterbox-case .case-study-hero-image img{width:100%;height:100%;object-fit:cover;object-position:center}
 .letterbox-case .case-study-heading{grid-template-columns:minmax(0,1fr) minmax(190px,.28fr);gap:35px}
 .letterbox-case .case-study-heading h2{max-width:20ch;line-height:1.08;letter-spacing:-.03em}
 .letterbox-case .case-study-heading>p{align-self:end}
