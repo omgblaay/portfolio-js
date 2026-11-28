@@ -42,7 +42,7 @@ export default function HomeHero() {
           <div className="hero-note">
             <p>
               I turn complex ideas into clear product interfaces, then build
-              them for the web.
+              them for the web
             </p>
             <Link href="#about-me" arrow>
               More about me
@@ -81,7 +81,7 @@ export default function HomeHero() {
           </div>
           <div className="hero-feature-copy">
             <div className="hero-feature-meta">
-              <span className="hero-feature-name">Loadoutize</span>
+              <img className="loadoutize-logo hero-feature-logo" src={sitePath("media/loadoutize-logo.png")} alt="" aria-hidden="true" />
               <span className="hero-feature-year">2026</span>
             </div>
             <div className="hero-feature-tags">
@@ -90,10 +90,10 @@ export default function HomeHero() {
             </div>
             <div className="hero-feature-details">
               <span className="hero-feature-index">Featured project / 01</span>
-              <h2>Designed and built the product from concept to MVP.</h2>
+              <h2>Designed and built the product from concept to MVP</h2>
               <p>
                 A Modern Warfare 4 platform for exploring, creating, and sharing
-                loadouts.
+                loadouts
               </p>
               <span className="hero-feature-link">
                 Read the case study <LuArrowUpRight aria-hidden="true" />

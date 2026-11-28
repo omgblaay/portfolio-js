@@ -137,6 +137,20 @@ export default function PageMotion({ caseStudy, rootSelector }) {
       }
 
       if (caseStudy) {
+        const flow = root.querySelector('.case-study-flow')
+        const flowVisibility = flow
+          ? ScrollTrigger.create({
+              trigger: flow,
+              scroller,
+              start: 'top bottom',
+              end: 'bottom top',
+              onEnter: () => flow.classList.add('is-sweeping'),
+              onEnterBack: () => flow.classList.add('is-sweeping'),
+              onLeave: () => flow.classList.remove('is-sweeping'),
+              onLeaveBack: () => flow.classList.remove('is-sweeping'),
+            })
+          : null
+
         const stage = root.querySelector('.loadout-card-feature__stage')
         if (stage) {
           const cards = findAll('.loadout-card-feature__wall > .loadout-preview-card')
@@ -181,11 +195,20 @@ export default function PageMotion({ caseStudy, rootSelector }) {
           syncVisibility()
           ScrollTrigger.refresh()
           return () => {
+            flowVisibility?.kill()
+            flow?.classList.remove('is-sweeping')
             document.removeEventListener('visibilitychange', syncVisibility)
             visibility.kill()
             settle.kill()
             gsap.killTweensOf(drift)
             drift.kill()
+          }
+        }
+        if (flowVisibility) {
+          ScrollTrigger.refresh()
+          return () => {
+            flowVisibility.kill()
+            flow.classList.remove('is-sweeping')
           }
         }
       }

@@ -1,5 +1,6 @@
 import { LuArrowUpRight } from 'react-icons/lu'
 import { projects } from '../data/portfolio.js'
+import { sitePath } from '../lib/paths.js'
 import Link, { LinkText } from './Link.jsx'
 
 export default function Work() {
@@ -14,7 +15,7 @@ export default function Work() {
         </div>
         <p>
           Digital products, systems, and experiences built across design and
-          development.
+          development
         </p>
       </div>
       <div className="container-shell work-grid">
@@ -40,7 +41,9 @@ export default function Work() {
                   <span className="work-year">{project.year}</span>
                 </div>
                 <div className="work-meta-content">
-                  <strong className="work-project-name">{project.name}</strong>
+                  {project.slug === 'loadoutize'
+                    ? <img className="loadoutize-logo work-project-logo" src={sitePath('media/loadoutize-logo.png')} alt="" aria-hidden="true" />
+                    : <strong className="work-project-name">{project.name}</strong>}
                   <h3>{project.contribution}</h3>
                   <p className="work-description">{project.description}</p>
                   <LinkText className="work-text-link">

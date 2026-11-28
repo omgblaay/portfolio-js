@@ -5,6 +5,7 @@ import LoadoutizeCase from './pages/LoadoutizeCase.jsx'
 import LetterboxCase from './pages/LetterboxCase.jsx'
 import ProjectCase from './pages/ProjectCase.jsx'
 import PageMotion from './components/PageMotion.jsx'
+import BottomProgressiveBlur from './components/BottomProgressiveBlur.jsx'
 import { getCaseStudySlug, isCaseStudyPath } from './lib/paths.js'
 import { projects } from './data/portfolio.js'
 
@@ -47,15 +48,15 @@ const updateCaseMetadata = (slug) => {
 const resetCaseMetadata = () => {
   document.title = portfolioTitle
   const image = new URL(`${import.meta.env.BASE_URL}meta-image.png`, window.location.origin).href
-  setMeta('description', 'Krystian Blaszczyk is a UI/UX designer and developer building thoughtful digital products, design systems, and Webflow experiences.')
+  setMeta('description', 'Krystian Blaszczyk is a UI/UX designer and developer building thoughtful digital products, design systems, and Webflow experiences')
   setMeta('og:type', 'website', 'property')
   setMeta('og:title', portfolioTitle, 'property')
-  setMeta('og:description', 'UI/UX design and development for thoughtful digital products, systems, and web experiences.', 'property')
+  setMeta('og:description', 'UI/UX design and development for thoughtful digital products, systems, and web experiences', 'property')
   setMeta('og:url', window.location.origin, 'property')
   setMeta('og:image', image, 'property')
   setMeta('twitter:card', 'summary_large_image')
   setMeta('twitter:title', portfolioTitle)
-  setMeta('twitter:description', 'UI/UX design and development for thoughtful digital products, systems, and web experiences.')
+  setMeta('twitter:description', 'UI/UX design and development for thoughtful digital products, systems, and web experiences')
   setMeta('twitter:image', image)
   document.head.querySelector('link[rel="canonical"]')?.remove()
 }
@@ -193,7 +194,7 @@ export default function App() {
     setDrawerStage('preparing')
   }
 
-  if (directCase) return <><CasePage slug={activeSlug} /><PageMotion caseStudy /><div className="bottom-progressive-blur" aria-hidden="true"><span /><span /><span /><span /></div></>
+  if (directCase) return <><CasePage slug={activeSlug} /><PageMotion caseStudy /><BottomProgressiveBlur /></>
 
   return <>
     <div className="portfolio-home" onClickCapture={onHomeClick} inert={Boolean(drawerStage)}>
@@ -207,6 +208,6 @@ export default function App() {
       <CasePage slug={activeSlug} />
       {drawerStage === 'open' && <PageMotion key={activeSlug} caseStudy rootSelector=".case-drawer" />}
     </div>}
-    <div className="bottom-progressive-blur" aria-hidden="true"><span /><span /><span /><span /></div>
+    <BottomProgressiveBlur />
   </>
 }

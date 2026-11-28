@@ -7,10 +7,10 @@ export default function Stack() {
         <div>
           <p className="eyebrow">04 / How I work</p>
           <h2>
-            How I build<span className="period">.</span>
+            How I build
           </h2>
         </div>
-        <p>Choosing the right tools for a clear, maintainable result.</p>
+        <p>Choosing the right tools for a clear, maintainable result</p>
       </div>
       <div className="container-shell stack-grid">
         {stacks.map(([title, items], i) => (

@@ -66,6 +66,7 @@
 .case-study main{padding-top:0}
 .case-study-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,85px);align-items:center;padding-top:clamp(135px,11vw,190px)}
 .case-study-intro{max-width:670px}
+.case-study-intro .case-study-project-logo{display:block;width:min(50%,150px);height:auto;margin-bottom:32px}
 .case-study-title-sentinel{display:block;width:1px;height:1px;margin:0;pointer-events:none}
 .case-study-intro h1#case-title{position:relative;z-index:51;transform-origin:top left;transition:font-size .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1),color .25s ease}
 .case-study-intro h1#case-title.is-stuck{position:fixed;top:14px;left:max(48px,calc((100vw - 1440px)/2));max-width:calc(100vw - 96px);margin:0;color:#f2f2f2;font-size:1.05rem;line-height:1.2;letter-spacing:-.02em;transform:translateY(0)}
@@ -102,6 +103,7 @@
 .case-study-heading>p{justify-self:end;max-width:25ch;margin:0;color:#a5a5a5;font-size:.94rem;line-height:1.45}
 .case-study-brief{display:grid;grid-template-columns:1fr 1fr;gap:36px 7vw}
 .case-study-brief>p{grid-column:2;margin:0;color:#c4c4c4;font-size:clamp(1.13rem,1.5vw,1.48rem);line-height:1.52}
+#problem .case-study-brief{display:block;max-width:72ch;margin:0 0 clamp(40px,5vw,72px) 70px}
 .case-study-callout{grid-column:2;padding:34px 38px;border-radius:24px;background:radial-gradient(ellipse at 100% 100%,#4a4a4a46,transparent 60%),#232323;box-shadow:inset 0 1px #ffffff2d}
 .case-study-callout span,.case-study-screen-copy>span{color:#989898;font-size:.75rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
 .case-study-callout h3{max-width:24ch;margin:24px 0 0;font-family:"Plus Jakarta Sans Variable",Arial,Helvetica,sans-serif;font-size:clamp(1.9rem,2.8vw,3rem);line-height:1.12;letter-spacing:normal}
@@ -149,6 +151,7 @@
 .case-index-link:hover .case-index-label,.case-index-link:focus-visible .case-index-label{opacity:1;transform:translateX(0) scale(1)}
 .case-study .footer{padding-bottom:110px}
 @media(max-width:1050px){
+  #problem .case-study-brief{margin-left:56px}
   .case-study-hero{gap:42px}
   .case-study-intro h1{font-size:clamp(3.5rem,5.5vw,5.5rem)}
   .case-study-heading{grid-template-columns:40px minmax(0,1fr)}
@@ -157,6 +160,8 @@
   .case-study-screen{grid-template-columns:35% 65%}
 }
 @media(max-width:760px){
+  #problem .case-study-brief{margin-left:0;margin-bottom:40px}
+  .case-study-intro .case-study-project-logo{width:min(37.5vw,125px);margin-bottom:28px}
   .case-study-wide{width:calc(100% - 36px)}
   .case-study-intro h1#case-title.is-stuck{top:16px;left:18px;max-width:calc(100vw - 36px)}
   .case-drawer .case-study-intro h1#case-title.is-stuck{top:8px;left:18px}
@@ -197,7 +202,15 @@
 .case-study-context-grid h3{margin:0 0 15px;font-family:"Plus Jakarta Sans Variable",Arial,Helvetica,sans-serif;font-size:clamp(1.5rem,2vw,2.2rem);letter-spacing:normal}
 .case-study-context-grid p{max-width:42ch;margin:0;color:#c4c4c4;line-height:1.6}
 .case-study-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.case-study-flow>div{padding:22px 0 0;border-top:1px solid #ffffff65}
+.case-study-flow>div{padding:0}
+.case-study-flow .case-study-flow-line{position:relative;display:block;width:100%;height:2px;margin-bottom:21px;overflow:hidden;background:#ffffff33}
+.case-study-flow .case-study-flow-line::after{content:"";position:absolute;inset:0 auto 0 0;width:40%;background:linear-gradient(90deg,transparent,#fff 70%);opacity:0}
+.case-study-flow.is-sweeping .case-study-flow-line::after{animation:case-study-flow-sweep 6s linear infinite backwards}
+.case-study-flow.is-sweeping>div:nth-child(2) .case-study-flow-line::after{animation-delay:1.5s}
+.case-study-flow.is-sweeping>div:nth-child(3) .case-study-flow-line::after{animation-delay:3s}
+.case-study-flow.is-sweeping>div:nth-child(4) .case-study-flow-line::after{animation-delay:4.5s}
+@keyframes case-study-flow-sweep{0%{opacity:0;transform:translateX(-100%)}1%{opacity:1}20%{opacity:1;transform:translateX(250%)}21%,100%{opacity:0;transform:translateX(250%)}}
+@media(prefers-reduced-motion:reduce){.case-study-flow .case-study-flow-line{background:#ffffff80}.case-study-flow.is-sweeping .case-study-flow-line::after{animation:none;opacity:0}}
 .case-study-flow span{color:#989898;font-size:.78rem;font-weight:800}
 .case-study-flow h3{margin:35px 0 14px;font-family:"Plus Jakarta Sans Variable",Arial,Helvetica,sans-serif;font-size:clamp(1.7rem,2.1vw,2.5rem);letter-spacing:normal}
 .case-study-flow p{max-width:28ch;margin:0;color:#c4c4c4;line-height:1.55}

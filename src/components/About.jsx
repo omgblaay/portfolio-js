@@ -17,7 +17,7 @@ export default function About() {
         <div className="about-heading">
           <p className="eyebrow">03 / Who am I?</p>
           <h2>
-            A bit about me<span className="period">.</span>
+            A bit about me
           </h2>
         </div>
         <div className="about-layout">
@@ -35,13 +35,13 @@ export default function About() {
           <div className="about-copy">
             <p className="about-name">Krystian Błaszczyk</p>
             <h3>
-              I connect thoughtful design with the code that makes it real.
+              I connect thoughtful design with the code that makes it real
             </h3>
             <p>
               A designer-developer hybrid building premium digital products. I
               work across UX, design systems, Webflow, Framer, and front-end
               development, carrying ideas from early structure to polished
-              interfaces.
+              interfaces
             </p>
             <div className="language-row">
               <span className="language-item">
@@ -73,7 +73,7 @@ export default function About() {
             <h3>
               Where I’ve
               <br />
-              worked.
+              worked
             </h3>
           </div>
           <div>

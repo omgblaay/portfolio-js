@@ -6,11 +6,11 @@ import { sitePath } from '../lib/paths.js'
 const mySkills = [
   {
     name: 'UX case study',
-    description: 'Turn project notes and research into a clear portfolio story.',
+    description: 'Turn project notes and research into a clear portfolio story',
   },
   {
     name: 'CV skill',
-    description: 'Create and refine a CV from real experience and project work.',
+    description: 'Create and refine a CV from real experience and project work',
   },
 ]
 
@@ -20,31 +20,31 @@ const favoriteSkills = [
   },
   {
     name: 'Frontend Design',
-    description: 'Build distinctive, production-ready interfaces.',
+    description: 'Build distinctive, production-ready interfaces',
     category: 'UI / UX',
     href: 'https://www.skills.sh/anthropics/skills/frontend-design',
   },
   {
     name: 'UI/UX Pro Max',
-    description: 'Explore interface patterns, palettes, typography, and UX guidance.',
+    description: 'Explore interface patterns, palettes, typography, and UX guidance',
     category: 'UI / UX',
     href: 'https://www.skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max',
   },
   {
     name: 'Web Design Guidelines',
-    description: 'Review interfaces for accessibility and usability issues.',
+    description: 'Review interfaces for accessibility and usability issues',
     category: 'UI / UX',
     href: 'https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines',
   },
   {
     name: 'Usability Test Plan',
-    description: 'Plan structured tests for designs and prototypes.',
+    description: 'Plan structured tests for designs and prototypes',
     category: 'User testing',
     href: 'https://www.skills.sh/owl-listener/designer-skills/usability-test-plan',
   },
   {
     name: 'Interview Script',
-    description: 'Prepare open-ended questions for user interviews.',
+    description: 'Prepare open-ended questions for user interviews',
     category: 'User research',
     href: 'https://www.skills.sh/owl-listener/designer-skills/interview-script',
   },
@@ -83,7 +83,7 @@ export default function Tools() {
         </div>
         <p>
           Small products that help designers move from repetitive work to better
-          decisions.
+          decisions
         </p>
       </div>
       <div className="container-shell tool-grid">
@@ -95,7 +95,7 @@ export default function Tools() {
             <div className="tool-card-meta"><span>Figma plugin</span><span>01 / 02</span></div>
             <div className="tool-card-content">
               <h3>Tokenify</h3>
-              <p>Replace colors with tokens and manage variables in Figma. Used by more than 3,000 designers.</p>
+              <p>Replace colors with tokens and manage variables in Figma. Used by more than 3,000 designers</p>
               <Button href="https://www.figma.com/community/plugin/1396983967915872088/tokenify-replace-colors-with-tokens" external>
                 Explore Tokenify <LuArrowUpRight aria-hidden="true" />
               </Button>
@@ -110,7 +110,7 @@ export default function Tools() {
             <div className="tool-card-meta"><span>Web app</span><span>02 / 02</span></div>
             <div className="tool-card-content">
               <h3>Colors4UI</h3>
-              <p>Generate color palettes for interface design.</p>
+              <p>Generate color palettes for interface design</p>
               <Button href="https://colors4ui.com/" external>
                 Explore Colors4UI <LuArrowUpRight aria-hidden="true" />
               </Button>

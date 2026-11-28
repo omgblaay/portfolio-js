@@ -274,5 +274,5 @@ export default function HeroParticles() {
     }
   }, [])
 
-  return <div className="hero-particles-position"><div className="hero-particles-scroll" ref={scrollRef}><canvas ref={canvasRef} className="hero-particles" role="button" tabIndex={0} aria-label="Interactive particle logo. Move over it to scatter the dots; press to change its shape." /></div></div>
+  return <div className="hero-particles-position"><div className="hero-particles-scroll" ref={scrollRef}><canvas ref={canvasRef} className="hero-particles" role="button" tabIndex={0} aria-label="Interactive particle logo. Move over it to scatter the dots; press to change its shape" /></div></div>
 }

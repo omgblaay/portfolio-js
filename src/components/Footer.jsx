@@ -19,7 +19,7 @@ export default function Footer({ dark = true }) {
           <h2>
             Let’s make it
             <br />
-            <span>work beautifully.</span>
+            <span>work beautifully</span>
           </h2>
           <Button href="mailto:krystianblaszczyk05@gmail.com?subject=Let%27s%20work%20together">
             <LuMail aria-hidden="true" />
@@ -30,7 +30,7 @@ export default function Footer({ dark = true }) {
           <p>Design × Development</p>
           <p>
             A designer-developer hybrid building premium digital products with
-            advanced Figma systems and custom front-end experiences.
+            advanced Figma systems and custom front-end experiences
           </p>
           <div className="footer-socials">
             {social.map(([name, href, Icon]) => (

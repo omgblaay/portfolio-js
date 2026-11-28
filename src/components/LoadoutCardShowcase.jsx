@@ -87,8 +87,8 @@ export default function LoadoutCardShowcase() {
       </div>
       <div className="loadout-card-feature__veil" aria-hidden="true" />
       <div className="loadout-card-feature__copy">
-        <h3>A build you can recognize before opening it.</h3>
-        <p>I extracted game files and reconstructed the weapon previews so each card could show a recognizable loadout. The weapon render, attachment slots, rating, and creator context make the build useful at a glance.</p>
+        <h3>A build you can recognize before opening it</h3>
+        <p>I extracted game files and reconstructed the weapon previews so each card could show a recognizable loadout. The weapon render, attachment slots, rating, and creator context make the build useful at a glance</p>
       </div>
     </div>
   </div>
