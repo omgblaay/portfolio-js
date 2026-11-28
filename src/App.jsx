@@ -150,14 +150,14 @@ export default function App() {
     let cancelled = false
     const clone = cloneRef.current
     const { from, to, fromRadius, toRadius } = flightRef.current
+    const finishTransform = `translate3d(${to.left - from.left}px, ${to.top - from.top}px, 0)`
     const animation = clone.animate([
-      { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px`, borderRadius: fromRadius },
-      { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px`, borderRadius: toRadius },
-    ], { duration: 540, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' })
+      { transform: 'translate3d(0, 0, 0)', width: `${from.width}px`, height: `${from.height}px`, borderRadius: fromRadius },
+      { transform: finishTransform, width: `${to.width}px`, height: `${to.height}px`, borderRadius: toRadius },
+    ], { duration: 500, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' })
     animation.finished.then(() => {
       if (cancelled) return
-      clone.style.left = `${to.left}px`
-      clone.style.top = `${to.top}px`
+      clone.style.transform = finishTransform
       clone.style.width = `${to.width}px`
       clone.style.height = `${to.height}px`
       clone.style.borderRadius = toRadius
@@ -178,7 +178,7 @@ export default function App() {
       setDrawerStage(null)
       setActiveSlug(null)
       sourceRef.current?.closest('a')?.focus({ preventScroll: true })
-    }, reduceMotion() ? 0 : 380)
+    }, reduceMotion() ? 0 : 360)
     return () => window.clearTimeout(timer)
   }, [drawerStage])
 

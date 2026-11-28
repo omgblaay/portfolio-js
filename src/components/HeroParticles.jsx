@@ -1,9 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { sitePath } from '../lib/paths.js'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const W = 480
 const H = 400
@@ -69,7 +66,6 @@ function homes(shape, logo) {
 
 export default function HeroParticles() {
   const canvasRef = useRef(null)
-  const scrollRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -93,37 +89,10 @@ export default function HeroParticles() {
       motion.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.from(canvas, {
           opacity: 0,
-          scale: 0.65,
-          y: 26,
-          duration: 1.35,
-          ease: 'elastic.out(1, 0.68)',
-          onComplete: () => {
-            gsap.to(canvas, {
-              scale: 1.035,
-              duration: 1.8,
-              ease: 'sine.inOut',
-              repeat: -1,
-              yoyo: true,
-              transformOrigin: '50% 50%',
-            })
-            gsap.to(canvas, {
-              y: -7,
-              duration: 3.2,
-              ease: 'sine.inOut',
-              repeat: -1,
-              yoyo: true,
-            })
-          },
-        })
-        gsap.to(scrollRef.current, {
-          y: -48,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.home-hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.6,
-          },
+          scale: 0.92,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
         })
       })
     }
@@ -140,7 +109,7 @@ export default function HeroParticles() {
           ctx.moveTo(dot.x + radius, dot.y)
           ctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2)
         } else {
-          const stretch = Math.min(2.6, 1 + speed * 0.12)
+          const stretch = Math.min(1.12, 1 + speed * 0.02)
           const rotation = Math.atan2(dot.vy, dot.vx)
           ctx.moveTo(dot.x + Math.cos(rotation) * radius * stretch, dot.y + Math.sin(rotation) * radius * stretch)
           ctx.ellipse(dot.x, dot.y, radius * stretch, radius / Math.sqrt(stretch), rotation, 0, Math.PI * 2)
@@ -218,8 +187,8 @@ export default function HeroParticles() {
       gsap.to(canvas, {
         rotationY: x * 11,
         rotationX: y * -9,
-        duration: 0.65,
-        ease: 'power2.out',
+        duration: 0.22,
+        ease: 'power3.out',
         transformPerspective: 620,
         overwrite: 'auto',
       })
@@ -227,7 +196,7 @@ export default function HeroParticles() {
     }
     const leave = () => {
       hand = null
-      if (!reducedMotion) gsap.to(canvas, { rotationX: 0, rotationY: 0, duration: 0.9, ease: 'elastic.out(1, 0.75)', overwrite: 'auto' })
+      if (!reducedMotion) gsap.to(canvas, { rotationX: 0, rotationY: 0, duration: 0.2, ease: 'power3.out', overwrite: 'auto' })
       run()
     }
     const nextShape = (point) => {
@@ -237,7 +206,7 @@ export default function HeroParticles() {
           const dy = dot.y - point.y
           const distance = Math.hypot(dx, dy)
           if (distance > 200 || distance < 0.01) continue
-          const force = (1 - distance / 200) * 33.6
+          const force = (1 - distance / 200) * 18
           dot.vx += dx / distance * force
           dot.vy += dy / distance * force
         }
@@ -274,5 +243,5 @@ export default function HeroParticles() {
     }
   }, [])
 
-  return <div className="hero-particles-position"><div className="hero-particles-scroll" ref={scrollRef}><canvas ref={canvasRef} className="hero-particles" role="button" tabIndex={0} aria-label="Interactive particle logo. Move over it to scatter the dots; press to change its shape" /></div></div>
+  return <div className="hero-particles-position"><div className="hero-particles-scroll"><canvas ref={canvasRef} className="hero-particles" role="button" tabIndex={0} aria-label="Interactive particle logo. Move over it to scatter the dots; press to change its shape" /></div></div>
 }
