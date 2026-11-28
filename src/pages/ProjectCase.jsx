@@ -22,12 +22,12 @@ export default function ProjectCase({ slug }) {
     <main>
       <section className="case-study-hero case-study-wide" aria-labelledby="case-title">
         <div className="case-study-intro">
-          <p className="case-study-kicker">{project.type} · {project.year}</p>
+          <p className="case-study-kicker">Project summary · {project.type} · {project.year}</p>
           <h1 id="case-title" ref={titleRef}>{project.name}</h1>
           <CaseStudyTitleBar title={project.name} titleRef={titleRef} />
-          <p>{project.description}</p>
+          <p>{project.contribution}</p>
           <div className="case-study-hero-actions">
-            <Button href={project.externalUrl} external>View project <LuArrowUpRight aria-hidden="true" /></Button>
+            <Button href={project.externalUrl} external>{project.externalLabel || 'View project'} <LuArrowUpRight aria-hidden="true" /></Button>
           </div>
         </div>
         <CaseStudyMedia hero image={study.heroImage} alt={`${project.name} project preview`} />
@@ -40,14 +40,14 @@ export default function ProjectCase({ slug }) {
       </section>
 
       <section className="case-study-section case-study-wide" id="context">
-        <div className="case-study-heading"><span className="case-study-number">01</span><h2>{study.contextTitle}</h2><p>Context</p></div>
+        <div className="case-study-heading"><span className="case-study-number">01</span><h2>{study.contextTitle}</h2><p>Project context</p></div>
         <div className="case-study-draft-copy">
           {study.context.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </section>
 
       <section className="case-study-section case-study-wide" id="work">
-        <div className="case-study-heading"><span className="case-study-number">02</span><h2>{study.workTitle}</h2><p>Design and delivery</p></div>
+        <div className="case-study-heading"><span className="case-study-number">02</span><h2>{study.workTitle}</h2><p>My role and team scope</p></div>
         <div className="case-study-draft-copy">
           {study.work.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
@@ -56,7 +56,7 @@ export default function ProjectCase({ slug }) {
       <TechnologyNetwork slug={slug} />
 
       <section className="case-study-section case-study-wide" id="outcome">
-        <div className="case-study-heading"><span className="case-study-number">03</span><h2>{study.outcomeTitle}</h2><p>Outcome</p></div>
+        <div className="case-study-heading"><span className="case-study-number">03</span><h2>{study.outcomeTitle}</h2><p>Result and evidence</p></div>
         <div className="case-study-draft-copy">
           {study.outcome.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>

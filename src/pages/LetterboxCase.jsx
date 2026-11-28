@@ -69,8 +69,8 @@ export default function LetterBoxCase() {
       <section className="case-study-section case-study-wide" id="process">
         <SectionTitle number="02" title="Start with the path through the inbox" aside="Wireframes to prototype" />
         <div className="letterbox-steps">
-          <div><span>01 / Structure</span><h3>Make status easy to find</h3><p>I began with low-fidelity wireframes for navigation, package status, and notifications, with simplicity and accessibility as priorities</p></div>
-          <div><span>02 / System</span><h3>Carry it into a consistent mobile UI</h3><p>I developed high-fidelity Figma prototypes using the web app and a new design system as starting points. The interface uses readable type, restrained styling, and consistent iconography</p></div>
+          <div><span>01 / Structure</span><h3>Put status inside the inbox flow</h3><p>I mapped navigation, delivery status, and notifications in low-fidelity wireframes before adding visual detail. This kept the first design pass focused on where people find information</p></div>
+          <div><span>02 / System</span><h3>Carry the same patterns across screens</h3><p>I developed high-fidelity Figma prototypes from the web app and a new design system, using consistent type, icons, and navigation across the mobile flows</p></div>
         </div>
         <ProjectImage src="process.jpg" alt="LetterBox mobile inbox switching and message list screens" caption="Inbox selection and message scanning in the mobile prototype" />
       </section>
@@ -89,14 +89,14 @@ export default function LetterBoxCase() {
         <SectionTitle number="04" title="Testing sharpened three everyday tasks" aside="Usability feedback" />
         <div className="letterbox-testing">
           <div className="letterbox-testing-count"><strong>15</strong><span>participants in the usability test reported on the original project page</span></div>
-          <div><p>The source project reports that feedback informed three changes:</p><ul><li>Clearer notification settings</li><li>More visible shipment tracking details</li><li>A dashboard easier to scan at a glance</li></ul></div>
+          <div><p>The original project page reports that feedback led to three prototype refinements:</p><ul><li>Clearer notification settings</li><li>More visible shipment tracking details</li><li>A dashboard easier to scan at a glance</li></ul></div>
         </div>
         <ProjectImage src="result.png" alt="Overview of LetterBox Figma screens and interface flows" caption="The screen map shown in the original project. It documents design coverage, not a measured outcome" className="letterbox-image-map" />
       </section>
 
       <section className="case-study-section case-study-wide" id="outcome">
         <SectionTitle number="05" title="A prototype ready for the next round of evidence" aside="Outcome" />
-        <div className="letterbox-prose"><p>The project page presents a mobile prototype and reports usability-led refinements to notifications, tracking, and the dashboard. It does not provide post-launch adoption or task-success measurements, so those outcomes remain open</p></div>
+        <div className="letterbox-prose"><p>The documented deliverable is a mobile prototype refined after usability feedback. The source does not provide post-launch adoption or task-success measurements, so the effect on real use remains unknown</p></div>
         <div className="case-study-actions"><Button href={prototype} external>Open Figma prototype <LuArrowUpRight aria-hidden="true" /></Button></div>
       </section>
 

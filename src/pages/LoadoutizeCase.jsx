@@ -119,8 +119,8 @@ function LoadoutizeCase() {
               <dd>Responsive web app</dd>
             </div>
             <div>
-              <dt>Stage</dt>
-              <dd>Single-game MVP</dd>
+              <dt>Scope of this case</dt>
+              <dd>Initial single-game MVP</dd>
             </div>
           </dl>
         </section>
@@ -321,21 +321,26 @@ function LoadoutizeCase() {
         <section className="case-study-section case-study-wide" id="outcome">
           <SectionHeading
             number="05"
-            title="The MVP is built. The original question still needs testing"
+            title="The initial MVP shipped; effectiveness still needs testing"
             aside="Outcome and next steps"
           />
           <div className="case-study-reflection">
             <div>
               <h3>What exists now</h3>
               <p>
-                A responsive, single-game MVP supports discovering, creating,
-                publishing, and sharing loadouts. The resulting page connects a
-                playable setup with its creator and source content
+                The initial single-game MVP supports discovering, creating,
+                publishing, and sharing loadouts. Each published page connects a
+                setup with its creator and source content
+              </p>
+              <p>
+                The live product now also shows search by video link and a
+                browser extension. Those later additions are outside the design
+                process documented in this case
               </p>
               <p className="case-study-caveat">
-                The available project material does not include measured
-                usability results, adoption data, or business impact. Those
-                outcomes are not claimed here
+                This case does not include measured usability results, adoption
+                data, or business impact. It documents the delivered flow, not
+                proof that the original problem was solved
               </p>
             </div>
             <div>

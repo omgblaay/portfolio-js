@@ -35,13 +35,12 @@ export default function About() {
           <div className="about-copy">
             <p className="about-name">Krystian Błaszczyk</p>
             <h3>
-              I connect thoughtful design with the code that makes it real
+              I design the flow, the interface, and the system behind it
             </h3>
             <p>
-              A designer-developer hybrid building premium digital products. I
-              work across UX, design systems, Webflow, Framer, and front-end
-              development, carrying ideas from early structure to polished
-              interfaces
+              I work across product design, design systems, and front-end
+              development. At Venture Labs, I have designed interfaces for B2B
+              tools and mobile services, and built responsive web experiences
             </p>
             <div className="language-row">
               <span className="language-item">

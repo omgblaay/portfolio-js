@@ -23,7 +23,8 @@ const setMeta = (key, value, property = 'name') => {
 const updateCaseMetadata = (slug) => {
   const project = projects.find((item) => item.slug === slug)
   if (!project) return
-  const title = `${project.name} case study — Krystian Błaszczyk`
+  const detailType = ['loadoutize', 'letterbox'].includes(slug) ? 'case study' : 'project summary'
+  const title = `${project.name} ${detailType} — Krystian Błaszczyk`
   const url = `${window.location.origin}${window.location.pathname}`
   const image = new URL(project.image, window.location.origin).href
   document.title = title

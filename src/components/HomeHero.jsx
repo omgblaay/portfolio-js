@@ -22,27 +22,25 @@ export default function HomeHero() {
           <div className="hero-title-block">
             <div className="hero-identity">
               <strong>Krystian Błaszczyk</strong>
-              <span>UX / Product / Front-end</span>
+              <span>Product design / UX / Front-end</span>
             </div>
             <h1>
-              AI-native product
+              Product designer for
               <br />
-              designer & developer
+              complex workflows
             </h1>
             <Button
-              href="https://github.com/omgblaay/portfolio-js"
-              external
+              href="#selected-work"
               className="hero-portfolio-repo"
-              aria-label="View this portfolio project on GitHub"
             >
-              <FaGithub aria-hidden="true" />
-              View this project on GitHub
+              <LuArrowUpRight aria-hidden="true" />
+              Explore selected work
             </Button>
           </div>
           <div className="hero-note">
             <p>
-              I turn complex ideas into clear product interfaces, then build
-              them for the web
+              I design and build responsive products, from B2B tools to mobile
+              services and creator platforms
             </p>
             <Link href="#about-me" arrow>
               More about me
@@ -102,7 +100,7 @@ export default function HomeHero() {
           </div>
         </Link>
         <div className="hero-bottomline">
-          <span>Selected work, 2022—2026</span>
+          <span>Selected product and web work</span>
           <Link href="#selected-work" arrow="down">
             All projects
           </Link>

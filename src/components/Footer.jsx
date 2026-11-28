@@ -15,13 +15,13 @@ export default function Footer({ dark = true }) {
     <footer className={`footer ${dark ? "footer-dark" : ""}`}>
       <div className="container-shell footer-main">
         <div>
-          <p className="eyebrow">Have a project in mind?</p>
+          <p className="eyebrow">Have a product design role in mind?</p>
           <h2>
-            Let’s make it
+            Let’s talk about
             <br />
-            <span>work beautifully</span>
+            <span>your team</span>
           </h2>
-          <Button href="mailto:krystianblaszczyk05@gmail.com?subject=Let%27s%20work%20together">
+          <Button href="mailto:krystianblaszczyk05@gmail.com?subject=Product%20design%20opportunity">
             <LuMail aria-hidden="true" />
             Get in touch
           </Button>
@@ -29,8 +29,8 @@ export default function Footer({ dark = true }) {
         <div className="footer-side">
           <p>Design × Development</p>
           <p>
-            A designer-developer hybrid building premium digital products with
-            advanced Figma systems and custom front-end experiences
+            I design product flows and interface systems, then build responsive
+            experiences for the web
           </p>
           <div className="footer-socials">
             {social.map(([name, href, Icon]) => (

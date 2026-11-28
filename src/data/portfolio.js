@@ -7,7 +7,7 @@ export const projects = [
     type: "Product design · Development",
     contribution: "Designed and built the product from concept to MVP",
     description:
-      "A Modern Warfare 4 platform for exploring, creating, and sharing loadouts",
+      "A platform for finding, creating, and sharing game loadouts",
     image: sitePath("media/loadoutize-cover.png"),
     href: sitePath("project/loadoutize/"),
     slug: "loadoutize",
@@ -25,6 +25,7 @@ export const projects = [
     href: sitePath("project/naidfe-template/"),
     slug: "naidfe-template",
     externalUrl: "https://naidfe.webflow.io/",
+    externalLabel: "Open live preview",
   },
   {
     name: "Pay-refore Template",
@@ -37,6 +38,7 @@ export const projects = [
     href: sitePath("project/pay-refore-template/"),
     slug: "pay-refore-template",
     externalUrl: "https://blaay.framer.website/projects/wf1",
+    externalLabel: "View original project page",
   },
   {
     name: "LetterBox",
@@ -60,6 +62,7 @@ export const projects = [
     href: sitePath("project/tap2link/"),
     slug: "tap2link",
     externalUrl: "https://venturelabs.team/de/cases/tap2link",
+    externalLabel: "Read the team case study",
   },
   {
     name: "MachineMaster",
@@ -71,6 +74,7 @@ export const projects = [
     href: sitePath("project/machinemaster/"),
     slug: "machinemaster",
     externalUrl: "https://venturelabs.team/de/cases/machinemaster",
+    externalLabel: "Read the team case study",
   },
 ];
 
@@ -81,15 +85,7 @@ export const experience = [
     period: "05/2021 — present",
     role: "UI/UX Product Designer + Webflow Developer",
     details:
-      "Designed and implemented responsive web and mobile interfaces, rebuilt UI kits and design systems, improved Figma handoff, and supported UX research and usability testing",
-  },
-  {
-    company: "Venture Labs GmbH",
-    location: "Düsseldorf, Germany",
-    period: "2022 — 2024",
-    role: "Project Manager",
-    details:
-      "Led cross-functional teams and coordinated timelines and deliverables across SaaS and web projects",
+      "Designed responsive web and mobile interfaces, rebuilt UI kits and design systems, and supported research and usability testing. Also led cross-functional project delivery from 2022 to 2024",
   },
   {
     company: "QNAP Germany GmbH",
@@ -98,13 +94,6 @@ export const experience = [
     role: "Web & Graphic Designer",
     details:
       "Created responsive landing pages and marketing assets for European markets",
-  },
-  {
-    company: "RST Software",
-    location: "Świdnica, Poland",
-    period: "Internship",
-    role: "Graphic & Mobile Designer",
-    details: "Supported Android and desktop app design work",
   },
 ];
 

@@ -49,7 +49,7 @@ export default function Work() {
                   <LinkText className="work-text-link">
                     {project.href.startsWith("http")
                       ? "View project"
-                      : "Read the case study"}{" "}
+                      : ['loadoutize', 'letterbox'].includes(project.slug) ? "Read the case study" : "Read the project summary"}{" "}
                     <LuArrowUpRight aria-hidden="true" />
                   </LinkText>
                 </div>
