@@ -3851,8 +3851,17 @@ html {
   align-self: flex-start
 }
 
-.hero-portfolio-repo {
+.hero-title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 28px
+}
+
+.hero-portfolio-source {
+  border-color: #11111140;
+  background: transparent;
+  color: #111111
 }
 
 .case-study-hero-actions {

@@ -29,13 +29,20 @@ export default function HomeHero() {
               <br />
               complex workflows
             </h1>
-            <Button
-              href="#selected-work"
-              className="hero-portfolio-repo"
-            >
-              <LuArrowUpRight aria-hidden="true" />
-              Explore selected work
-            </Button>
+            <div className="hero-title-actions">
+              <Button href="#selected-work" className="hero-portfolio-repo">
+                Explore selected work
+                <LuArrowUpRight aria-hidden="true" />
+              </Button>
+              <Button
+                href="https://github.com/omgblaay/portfolio-js"
+                external
+                className="hero-portfolio-source"
+              >
+                <FaGithub aria-hidden="true" />
+                View portfolio on GitHub
+              </Button>
+            </div>
           </div>
           <div className="hero-note">
             <p>
@@ -79,7 +86,12 @@ export default function HomeHero() {
           </div>
           <div className="hero-feature-copy">
             <div className="hero-feature-meta">
-              <img className="loadoutize-logo hero-feature-logo" src={sitePath("media/loadoutize-logo.png")} alt="" aria-hidden="true" />
+              <img
+                className="loadoutize-logo hero-feature-logo"
+                src={sitePath("media/loadoutize-logo.png")}
+                alt=""
+                aria-hidden="true"
+              />
               <span className="hero-feature-year">2026</span>
             </div>
             <div className="hero-feature-tags">
