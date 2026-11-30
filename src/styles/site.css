@@ -5235,7 +5235,7 @@ h1, h2, h3, h4,
   }
 }
 
-/* Shared text links: dots join into a line on hover and focus. */
+/* Shared text links: the underline grows outward from the label's center. */
 a.site-link--text {
   display: inline-flex;
   align-items: center;
@@ -5255,7 +5255,7 @@ a.site-link--text {
 .site-link__text::after {
   content: "";
   position: absolute;
-  right: calc(-16px - 7px);
+  right: 0;
   bottom: -5px;
   left: 0;
   height: 2px;
@@ -5290,7 +5290,7 @@ a.site-link--text {
 .site-link__text::after {
   background: currentColor;
   transform: scaleX(0);
-  transform-origin: left center;
+  transform-origin: center center;
   transition: transform .55s cubic-bezier(.22, 1.5, .36, 1);
 }
 

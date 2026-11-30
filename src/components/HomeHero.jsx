@@ -99,15 +99,14 @@ export default function HomeHero() {
               <span>Development</span>
             </div>
             <div className="hero-feature-details">
-              <span className="hero-feature-index">Featured project / 01</span>
               <h2>Designed and built the product from concept to MVP</h2>
               <p>
                 A Modern Warfare 4 platform for exploring, creating, and sharing
                 loadouts
               </p>
-              <span className="hero-feature-link">
+              <Link className="hero-feature-link">
                 Read the case study <LuArrowUpRight aria-hidden="true" />
-              </span>
+              </Link>
             </div>
           </div>
         </Link>
