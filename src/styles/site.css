@@ -4835,7 +4835,8 @@ h1, h2, h3, h4,
   gap: 18px;
 }
 
-.skill-links__list a {
+.skill-links__list a,
+.skill-links__card {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4901,7 +4902,8 @@ h1, h2, h3, h4,
   row-gap: 0;
 }
 
-.skill-links__list--plain a {
+.skill-links__list--plain a,
+.skill-links__plain-label {
   display: block;
   min-height: 0;
   padding: 12px 0;
@@ -4929,7 +4931,8 @@ h1, h2, h3, h4,
     gap: 12px;
   }
 
-  .skill-links__list a {
+  .skill-links__list a,
+  .skill-links__card {
     min-height: 120px;
     padding: 20px;
   }
@@ -4938,7 +4941,8 @@ h1, h2, h3, h4,
     gap: 0;
   }
 
-  .skill-links__list--plain a {
+  .skill-links__list--plain a,
+  .skill-links__plain-label {
     min-height: 0;
     padding: 12px 0;
   }
