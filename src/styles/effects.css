@@ -5,7 +5,7 @@
   z-index: 100;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-radius: 24px 24px 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background: #101010;
   box-shadow: 0 -24px 70px #0000004d;
   scrollbar-gutter: stable
@@ -48,7 +48,7 @@
   min-height: 44px;
   padding: 10px 16px;
   border: 1px solid #ffffff38;
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   background: #252525;
   color: #f5f5f5;
   box-shadow: 0 8px 24px #00000050;
@@ -108,7 +108,7 @@
 @media(max-width:600px) {
   .case-drawer {
     inset: 8px 0 0;
-    border-radius: 18px 18px 0 0
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0
   }
 
   .case-drawer-close {
@@ -149,13 +149,13 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 20px
+  border-radius: var(--radius-md)
 }
 
 .letterbox-image figcaption {
   margin-top: 12px;
   color: #a9a9a9;
-  font-size: .82rem;
+  font-size: var(--text-body);
   line-height: 1.4
 }
 
@@ -194,7 +194,7 @@
 .letterbox-lede p {
   margin: 0 0 20px;
   color: #cecece;
-  font-size: clamp(1.14rem, 1.6vw, 1.5rem);
+  font-size: var(--text-lead);
   line-height: 1.6
 }
 
@@ -228,7 +228,7 @@
   max-width: 50ch;
   margin: 0;
   color: #bdbdbd;
-  font-size: 1rem;
+  font-size: var(--text-body);
   line-height: 1.6
 }
 
@@ -285,7 +285,7 @@
 
 .letterbox-testing p, .letterbox-testing li {
   color: #c9c9c9;
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-size: var(--text-lead);
   line-height: 1.65
 }
 
@@ -363,7 +363,7 @@
 .letterbox-case .letterbox-hero .case-study-hero-image {
   aspect-ratio: 16/9;
   margin-top: clamp(48px, 6vw, 84px);
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   box-shadow: none
 }
 
@@ -389,13 +389,13 @@
   max-width: 50ch;
   margin: 0;
   color: #c6c6c6;
-  font-size: 1rem;
+  font-size: var(--text-body);
   line-height: 1.6
 }
 
 .letterbox-case .letterbox-image-map a {
   display: block;
-  border-radius: 20px;
+  border-radius: var(--radius-md);
   overflow: hidden
 }
 
@@ -411,7 +411,7 @@
 
   .letterbox-case .letterbox-hero .case-study-hero-image {
     aspect-ratio: 1.25;
-    border-radius: 18px
+    border-radius: var(--radius-lg)
   }
 }
 
@@ -553,7 +553,7 @@
 .case-study-intro>p:not(.case-study-kicker) {
   max-width: 56ch;
   color: #c4c4c4;
-  font-size: clamp(1.08rem, 1.3vw, 1.3rem);
+  font-size: var(--text-lead);
   line-height: 1.55
 }
 
@@ -575,7 +575,7 @@
 .case-study-hero-image {
   overflow: hidden;
   aspect-ratio: 1.18;
-  border-radius: 32px;
+  border-radius: var(--radius-lg);
   background: #242424;
   box-shadow: 0 34px 90px #00000077, inset 0 1px #ffffff44
 }
@@ -608,10 +608,10 @@
   flex-direction: column;
   gap: 8px;
   padding: 20px 22px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: #161616e8;
   color: #e7e7e7;
-  font-size: .94rem;
+  font-size: var(--text-body);
   line-height: 1.45
 }
 
@@ -630,7 +630,7 @@
 .case-study-draft-copy>p:first-child {
   margin: 0 0 24px;
   color: #e5e5e5;
-  font-size: clamp(1.2rem, 1.7vw, 1.65rem);
+  font-size: var(--text-lead);
   line-height: 1.5
 }
 
@@ -648,7 +648,7 @@
   max-width: 960px;
   aspect-ratio: 16/9;
   margin: 42px 0 0 70px;
-  border-radius: 24px
+  border-radius: var(--radius-lg)
 }
 
 @media(max-width:900px) {
@@ -670,7 +670,7 @@
   .case-study-draft-media {
     width: 100%;
     margin-left: 0;
-    border-radius: 18px
+    border-radius: var(--radius-lg)
   }
 
   .case-study-media figcaption {
@@ -678,7 +678,7 @@
     bottom: 14px;
     left: 14px;
     padding: 14px 16px;
-    font-size: .82rem
+    font-size: var(--text-body)
   }
 }
 
@@ -707,7 +707,7 @@
 
 .case-study-facts dd {
   margin: 0;
-  font-size: .97rem;
+  font-size: var(--text-body);
   font-weight: 600;
   line-height: 1.4
 }
@@ -751,7 +751,7 @@
   grid-column: 2;
   margin: 0;
   color: #c4c4c4;
-  font-size: clamp(1.13rem, 1.5vw, 1.48rem);
+  font-size: var(--text-lead);
   line-height: 1.52
 }
 
@@ -764,7 +764,7 @@
 .case-study-callout {
   grid-column: 2;
   padding: 34px 38px;
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   background: radial-gradient(ellipse at 100% 100%, #4a4a4a46, transparent 60%), #232323;
   box-shadow: inset 0 1px #ffffff2d
 }
@@ -795,7 +795,7 @@
 .case-study-decision {
   min-height: 315px;
   padding: 30px;
-  border-radius: 26px;
+  border-radius: var(--radius-lg);
   background: linear-gradient(145deg, #272727, #1d1d1d);
   box-shadow: inset 0 1px #ffffff24
 }
@@ -827,7 +827,7 @@
   max-width: 42ch;
   margin: 0;
   color: #c9c9c9;
-  font-size: .98rem;
+  font-size: var(--text-body);
   line-height: 1.55
 }
 
@@ -842,7 +842,7 @@
   align-items: center;
   overflow: hidden;
   min-height: 410px;
-  border-radius: 30px;
+  border-radius: var(--radius-lg);
   background: #232323
 }
 
@@ -867,7 +867,7 @@
   max-width: 36ch;
   margin: 0;
   color: #c3c3c3;
-  font-size: 1.04rem;
+  font-size: var(--text-body);
   line-height: 1.52
 }
 
@@ -886,7 +886,7 @@
   max-width: 65ch;
   margin: 0;
   color: #cccccc;
-  font-size: clamp(1.18rem, 1.65vw, 1.6rem);
+  font-size: var(--text-lead);
   line-height: 1.5
 }
 
@@ -939,7 +939,7 @@
 
 .case-study-reflection p, .case-study-reflection li {
   color: #c6c6c6;
-  font-size: 1.06rem;
+  font-size: var(--text-body);
   line-height: 1.6
 }
 
@@ -949,7 +949,7 @@
 
 .case-study-reflection .case-study-caveat {
   color: #a3a3a3;
-  font-size: .92rem
+  font-size: var(--text-body)
 }
 
 .case-study-reflection ol {
@@ -967,7 +967,7 @@
   margin-top: 80px;
   margin-bottom: 105px;
   padding: 36px 42px;
-  border-radius: 26px;
+  border-radius: var(--radius-lg);
   background: linear-gradient(115deg, #242424, #272727);
   box-shadow: inset 0 1px #ffffff35
 }
@@ -1053,7 +1053,7 @@
   position: absolute;
   right: calc(100% + 12px);
   padding: 5px 9px;
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   background: #171717eF;
   color: #fff;
   font-size: .75rem;
@@ -1133,13 +1133,13 @@
   }
 
   .case-study-intro>p:not(.case-study-kicker) {
-    font-size: 1.05rem
+    font-size: var(--text-lead)
   }
 
   .case-study-hero-image {
     margin-top: 55px;
     aspect-ratio: 1.05;
-    border-radius: 22px
+    border-radius: var(--radius-lg)
   }
 
   .case-study-facts {
@@ -1150,7 +1150,7 @@
   }
 
   .case-study-facts dd {
-    font-size: .88rem
+    font-size: var(--text-body)
   }
 
   .case-study-section {
@@ -1169,7 +1169,7 @@
   }
 
   .case-study-heading>p {
-    font-size: .85rem
+    font-size: var(--text-body)
   }
 
   .case-study-brief {
@@ -1177,13 +1177,13 @@
   }
 
   .case-study-brief>p {
-    font-size: 1.08rem
+    font-size: var(--text-lead)
   }
 
   .case-study-callout {
     margin-top: 28px;
     padding: 25px;
-    border-radius: 20px
+    border-radius: var(--radius-lg)
   }
 
   .case-study-callout h3 {
@@ -1197,7 +1197,7 @@
   .case-study-decision {
     min-height: 0;
     padding: 27px;
-    border-radius: 22px
+    border-radius: var(--radius-lg)
   }
 
   .case-study-decision h3 {
@@ -1208,7 +1208,7 @@
   .case-study-screen {
     display: block;
     min-height: 0;
-    border-radius: 22px
+    border-radius: var(--radius-lg)
   }
 
   .case-study-screen-copy {
@@ -1250,7 +1250,7 @@
   .case-study-next {
     margin: 75px auto 105px;
     padding: 28px;
-    border-radius: 22px
+    border-radius: var(--radius-lg)
   }
 
   .case-study-next strong {
@@ -1404,7 +1404,7 @@
   max-width: 70ch;
   margin-top: 70px;
   color: #d8d8d8;
-  font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  font-size: var(--text-lead);
   line-height: 1.55
 }
 
@@ -1445,12 +1445,12 @@
   }
 
   .case-study-flow p {
-    font-size: .9rem
+    font-size: var(--text-body)
   }
 
   .case-study-bridge {
     margin-top: 48px;
-    font-size: 1.1rem
+    font-size: var(--text-lead)
   }
 }
 

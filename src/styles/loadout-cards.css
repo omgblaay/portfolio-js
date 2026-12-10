@@ -8,7 +8,7 @@
   height: clamp(590px, 58vw, 740px);
   overflow: hidden;
   border: 1px solid #ffffff1c;
-  border-radius: 30px;
+  border-radius: var(--radius-lg);
   background: #111113
 }
 
@@ -65,7 +65,7 @@
   max-width: 48ch;
   margin: 24px auto 0;
   color: #c9c9c9;
-  font-size: clamp(.98rem, 1.18vw, 1.12rem);
+  font-size: var(--text-body);
   line-height: 1.6
 }
 
@@ -78,7 +78,7 @@
   height: 377px;
   overflow: hidden;
   border: 1px solid #ffffff19;
-  border-radius: 20px;
+  border-radius: var(--radius-md);
   background: radial-gradient(circle at 105% 115%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 48%), #151314;
   box-shadow: 0 12px 30px #00000080;
   color: #efedf1
@@ -185,7 +185,7 @@
   flex: none;
   padding: 5px 7px;
   border-bottom: 1px solid #ffffff33;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: #ffffff1a;
   color: #fff;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -265,7 +265,7 @@
 @media(max-width:760px) {
   .loadout-card-feature__stage {
     height: 570px;
-    border-radius: 22px
+    border-radius: var(--radius-lg)
   }
 
   .loadout-card-feature__track {
@@ -283,7 +283,7 @@
 
   .loadout-preview-card {
     height: 330px;
-    border-radius: 17px
+    border-radius: var(--radius-md)
   }
 
   .loadout-preview-card__header {
@@ -331,7 +331,7 @@
 
   .loadout-card-feature__copy p {
     margin-top: 18px;
-    font-size: .93rem;
+    font-size: var(--text-body);
     line-height: 1.55
   }
 }
