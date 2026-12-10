@@ -40,7 +40,7 @@ export default function HomeHero() {
                 className="hero-portfolio-source"
               >
                 <FaGithub aria-hidden="true" />
-                Portoflio source code
+                Portfolio source code
               </Button>
             </div>
           </div>
