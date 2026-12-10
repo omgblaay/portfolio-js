@@ -20,7 +20,6 @@ const sections = [
 function SectionHeading({ number, title, aside }) {
   return (
     <div className="case-study-heading">
-      <span className="case-study-number">{number}</span>
       <h2>{title}</h2>
       {aside && <p>{aside}</p>}
     </div>

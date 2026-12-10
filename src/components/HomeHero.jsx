@@ -1,5 +1,5 @@
-import { FaDribbble, FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { LuArrowUpRight } from "react-icons/lu";
+import { FaDribbble, FaGithub, FaLinkedinIn, FaYoutube } from "react-icons/fa6";
+import { LuArrowUpRight, LuPlay } from "react-icons/lu";
 import Button from "./Button.jsx";
 import Link from "./Link.jsx";
 import HeroParticles from "./HeroParticles.jsx";
@@ -40,7 +40,7 @@ export default function HomeHero() {
                 className="hero-portfolio-source"
               >
                 <FaGithub aria-hidden="true" />
-                View portfolio on GitHub
+                Portoflio source code
               </Button>
             </div>
           </div>
@@ -68,53 +68,104 @@ export default function HomeHero() {
             </div>
           </div>
         </div>
-        <Link
-          className="hero-feature"
-          href={sitePath("project/loadoutize/")}
-          aria-label="View Loadoutize case study"
-          plain
+        <div
+          style={{
+            width: "100%",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginTop: "2rem",
+          }}
         >
-          <div className="hero-feature-image">
-            <img
-              src={sitePath("media/loadoutize-cover.png")}
-              alt="Loadoutize product on desktop and mobile"
-              fetchPriority="high"
-            />
-            <span className="work-card-launch" aria-hidden="true">
-              <LuArrowUpRight />
-            </span>
-          </div>
-          <div className="hero-feature-copy">
-            <div className="hero-feature-meta">
-              <img
-                className="loadoutize-logo hero-feature-logo"
-                src={sitePath("media/loadoutize-logo.png")}
-                alt=""
-                aria-hidden="true"
-              />
-              <span className="hero-feature-year">2026</span>
-            </div>
-            <div className="hero-feature-tags">
-              <span>Product design</span>
-              <span>Development</span>
-            </div>
-            <div className="hero-feature-details">
-              <h2>Designed and built the product from concept to MVP</h2>
-              <p>
-                A Modern Warfare 4 platform for exploring, creating, and sharing
-                loadouts
-              </p>
-              <Link className="hero-feature-link">
-                Read the case study <LuArrowUpRight aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </Link>
-        <div className="hero-bottomline">
           <span>Selected product and web work</span>
           <Link href="#selected-work" arrow="down">
             All projects
           </Link>
+        </div>
+        <div className="hero-feature-row">
+          <Link
+            className="hero-feature"
+            href={sitePath("project/loadoutize/")}
+            aria-label="View Loadoutize case study"
+            plain
+          >
+            <div className="hero-feature-image">
+              <img
+                src={sitePath("media/loadoutize-cover.png")}
+                alt="Loadoutize product on desktop and mobile"
+                fetchPriority="high"
+              />
+              <span className="work-card-launch" aria-hidden="true">
+                <LuArrowUpRight />
+              </span>
+            </div>
+            <div className="hero-feature-copy">
+              <div className="hero-feature-meta">
+                <img
+                  className="loadoutize-logo hero-feature-logo"
+                  src={sitePath("media/loadoutize-logo.png")}
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span className="hero-feature-year">2026</span>
+              </div>
+              <div className="hero-feature-tags">
+                <span>Product design</span>
+                <span>Development</span>
+              </div>
+              <div className="hero-feature-details">
+                <h2>Designed and built the product from concept to MVP</h2>
+                <p>
+                  A Modern Warfare 4 platform for exploring, creating, and
+                  sharing loadouts
+                </p>
+                <Link className="hero-feature-link">
+                  Read the case study <LuArrowUpRight aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </Link>
+          <a
+            className="hero-yt-card"
+            href="https://www.youtube.com/watch?v=MbLTsg5Vkms"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch episode 1 of my YouTube series Ja vs HR: job-hunting in UX after 6+ years of experience"
+          >
+            <span className="hero-yt-card-media">
+              <img
+                src="https://img.youtube.com/vi/MbLTsg5Vkms/maxresdefault.jpg"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+              />
+              <span className="hero-yt-card-badges">
+                <span className="hero-yt-card-lang" title="Video in Polish">
+                  🇵🇱
+                </span>
+                <span className="hero-yt-card-duration">11:01</span>
+              </span>
+              <span className="hero-yt-card-play" aria-hidden="true">
+                <LuPlay />
+              </span>
+            </span>
+            <span className="hero-yt-card-copy">
+              <span className="hero-yt-card-label">
+                <FaYoutube aria-hidden="true" />
+                New YouTube series
+              </span>
+              <strong>Ja vs HR — Episode 1</strong>
+              <span className="hero-yt-card-desc">
+                Job-hunting in UX after 6+ years of experience: I break down
+                real job postings, match them against my background, and apply
+                live on camera.
+              </span>
+              <span className="hero-yt-card-cta">
+                Watch episode 1
+                <LuArrowUpRight aria-hidden="true" />
+              </span>
+            </span>
+          </a>
         </div>
       </div>
     </section>

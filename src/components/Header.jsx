@@ -23,7 +23,7 @@ export default function Header({ dark = false }) {
       return;
     }
     setMenuState('closing');
-    menuTimer.current = window.setTimeout(() => setMenuState('closed'), 150);
+    menuTimer.current = window.setTimeout(() => setMenuState('closed'), 280);
   };
 
   const toggleMenu = () => {
