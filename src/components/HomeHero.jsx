@@ -1,7 +1,7 @@
 import { FaDribbble, FaGithub, FaLinkedinIn, FaYoutube } from "react-icons/fa6";
 import { LuArrowUpRight, LuPlay } from "react-icons/lu";
 import Button from "./Button.jsx";
-import Link from "./Link.jsx";
+import Link, { LinkText } from "./Link.jsx";
 import HeroParticles from "./HeroParticles.jsx";
 import { sitePath } from "../lib/paths.js";
 
@@ -160,10 +160,9 @@ export default function HomeHero() {
                 real job postings, match them against my background, and apply
                 live on camera.
               </span>
-              <span className="hero-yt-card-cta">
-                Watch episode 1
-                <LuArrowUpRight aria-hidden="true" />
-              </span>
+              <LinkText className="hero-yt-card-cta">
+                Watch episode 1 <LuArrowUpRight aria-hidden="true" />
+              </LinkText>
             </span>
           </a>
         </div>
