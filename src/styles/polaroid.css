@@ -1,0 +1,105 @@
+/* ── Pinned polaroid (About) ────────────────────────────────────────
+   The old full-height portrait box becomes a bare wall; the polaroid hangs on a pin inside it.
+   PinnedPolaroid.jsx drives --swing (rotation around the pin) and --tilt-x/--tilt-y (depth drift). */
+.portrait-wrap {
+  overflow: visible;
+  min-height: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  isolation: auto;
+}
+
+.polaroid-hanger {
+  --polaroid-width: min(360px, 100%);
+  --pin-x: 38%;
+  --pin-y: 16px;
+  position: relative;
+  width: var(--polaroid-width);
+  margin: 44px auto 0;
+  perspective: 1100px;
+}
+
+.polaroid {
+  margin: 0;
+  padding: 14px 14px 18px;
+  background: linear-gradient(170deg, #fbfaf7, #efede8);
+  border-radius: 3px;
+  transform-origin: var(--pin-x) var(--pin-y);
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotateZ(var(--swing, 3.5deg));
+  box-shadow:
+    0 1px 1px #0000001a,
+    0 14px 24px -8px #00000040,
+    0 34px 60px -24px #00000059;
+  cursor: pointer;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portrait-wrap .polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 1px;
+  filter: saturate(.92) contrast(1.02);
+  pointer-events: none;
+  user-select: none;
+}
+
+.polaroid figcaption {
+  margin-top: 16px;
+  color: #2a2a2a;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -.01em;
+  text-align: center;
+}
+
+/* Red pushpin (media/pin.webp, 82×120): stays put while the photo swings around it.
+   `.portrait-wrap` prefix beats the old `.portrait-wrap img` sizing. The needle tip sits ~32% from the left at the bottom edge, so that point goes on the pivot. */
+.portrait-wrap .polaroid-pin {
+  position: absolute;
+  z-index: 2;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  width: 34px;
+  height: auto;
+  min-height: 0;
+  object-fit: contain;
+  transform: translate(-32%, -90%);
+  filter: drop-shadow(5px 7px 4px #00000059);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 900px) {
+  .polaroid-hanger {
+    --polaroid-width: min(320px, 82%);
+  }
+}
+
+/* ── Forge (Experience title) ──────────────────────────────────────
+   ForgeHammer.jsx: hammer strikes a hot blade, sparks fly, then it floats. */
+.forge {
+  width: min(260px, 100%);
+  margin-top: 28px;
+  pointer-events: none;
+}
+
+.forge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .forge {
+    width: min(220px, 70%);
+    margin-top: 18px;
+  }
+}

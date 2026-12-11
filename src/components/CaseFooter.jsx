@@ -6,7 +6,7 @@ import WorkTransition from './WorkTransition.jsx'
 const TITLE_BAR_HEIGHT = 112
 
 // Case pages end the same way the homepage does: squares flip from the dark page to a light footer.
-// While the light footer sits under the sticky title bar, the bar switches to its light variant.
+// Once the squares (by then mostly light) slide under the sticky title bar, the bar switches to its light variant.
 export default function CaseFooter() {
   const markerRef = useRef(null)
 
@@ -34,8 +34,8 @@ export default function CaseFooter() {
   }, [])
 
   return <>
-    <WorkTransition from="#101010" to="#f2f2f2" />
     <span ref={markerRef} className="case-footer-marker" aria-hidden="true" />
+    <WorkTransition from="#101010" to="#f2f2f2" untilPageEnd />
     <Footer dark={false} />
   </>
 }

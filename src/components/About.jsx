@@ -1,5 +1,7 @@
 import Button from './Button.jsx'
 import Link from './Link.jsx'
+import ForgeHammer from './ForgeHammer.jsx'
+import PinnedPolaroid from './PinnedPolaroid.jsx'
 import { experience } from '../data/portfolio.js'
 import { sitePath } from '../lib/paths.js'
 import { FaDribbble, FaGithub, FaLinkedinIn } from 'react-icons/fa'
@@ -22,15 +24,9 @@ export default function About() {
         </div>
         <div className="about-layout">
           <div className="portrait-wrap reveal">
-            <img
-              src={sitePath("media/portrait.webp")}
-              alt="Portrait of Krystian Blaszczyk"
-              loading="lazy"
-            />
-            <span className="portrait-sticker">
-              Designer
-              <br />× Developer
-            </span>
+            <PinnedPolaroid src={sitePath("media/portrait.webp")} alt="Portrait of Krystian Blaszczyk">
+              Designer × Developer
+            </PinnedPolaroid>
           </div>
           <div className="about-copy">
             <p className="about-name">Krystian Błaszczyk</p>
@@ -74,6 +70,7 @@ export default function About() {
               <br />
               worked
             </h3>
+            <ForgeHammer />
           </div>
           <div>
             {experience.map((job, i) => (

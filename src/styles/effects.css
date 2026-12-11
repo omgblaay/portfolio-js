@@ -1388,6 +1388,12 @@
   clip-path: inset(0)
 }
 
+/* Tiles finish their own reveal (.48s) before the seams disappear under the final colour. */
+.work-transition.is-complete {
+  background: var(--transition-to, #101010);
+  transition: background-color 0s .5s
+}
+
 @media(max-width:900px) {
   .work-transition {
     aspect-ratio: 30/10

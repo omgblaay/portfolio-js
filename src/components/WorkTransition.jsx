@@ -23,7 +23,7 @@ const rankSets = {
 
 const clamp = (value) => Math.max(0, Math.min(1, value))
 
-export default function WorkTransition({ from = '#e9e9e9', to = '#101010' }) {
+export default function WorkTransition({ from = '#e9e9e9', to = '#101010', untilPageEnd = false }) {
   const sectionRef = useRef(null)
 
   useEffect(() => {
@@ -40,15 +40,21 @@ export default function WorkTransition({ from = '#e9e9e9', to = '#101010' }) {
       const bounds = section.getBoundingClientRect()
       const viewTop = scroller === window ? 0 : scroller.getBoundingClientRect().top
       const viewHeight = scroller === window ? window.innerHeight : scroller.clientHeight
-      const startLine = viewTop + viewHeight * .9
-      const endLine = viewTop + viewHeight * .24 - bounds.height
-      // A short page (e.g. a case study footer) can run out of scroll before the end line: finish there.
       const scrollTop = scroller === window ? window.scrollY : scroller.scrollTop
       const scrollMax = (scroller === window ? document.documentElement.scrollHeight : scroller.scrollHeight) - viewHeight
-      const atEnd = scrollTop >= scrollMax - 2 && bounds.top < viewTop + viewHeight
-      const progress = atEnd ? 1 : clamp((startLine - bounds.top) / (startLine - endLine))
+      // Work in scroll positions: start when the band's top reaches 90% of the view.
+      const sectionTop = scrollTop + bounds.top - viewTop
+      const startScroll = sectionTop - viewHeight * .9
+      // Default end: the band's bottom at 24% of the view. With untilPageEnd, the flip spans the whole remaining
+      // scroll (case studies end on a short footer). Never past the reachable end, so it always completes.
+      const designedEnd = untilPageEnd ? scrollMax : sectionTop + bounds.height - viewHeight * .24
+      const endScroll = Math.max(startScroll + 1, Math.min(designedEnd, scrollMax))
+      // Subpixel scroll positions (zoom, drawer) can stop a hair short of the end: count the last pixel as done.
+      const progress = scrollTop >= endScroll - 1 ? 1 : clamp((scrollTop - startScroll) / (endScroll - startScroll))
       if (Math.abs(progress - lastProgress) < .001) return
       lastProgress = progress
+      // Once every tile is on, fill the background too so subpixel seams between rows can't show.
+      section.classList.toggle('is-complete', progress >= 1)
       const tileRanks = window.innerWidth <= 600 ? rankSets.mobile : window.innerWidth <= 900 ? rankSets.tablet : rankSets.desktop
       for (let index = 0; index < tileRanks.length; index++) {
         const tile = tiles[index]
@@ -65,7 +71,7 @@ export default function WorkTransition({ from = '#e9e9e9', to = '#101010' }) {
       scroller.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', resize)
     }
-  }, [])
+  }, [untilPageEnd])
 
   return <div className="work-transition" ref={sectionRef} aria-hidden="true" style={{ '--transition-from': from, '--transition-to': to }}><div className="work-transition-grid">{Array.from({ length: TILE_COUNT }, (_, index) => <span className="work-transition-tile" key={index} />)}</div></div>
 }
