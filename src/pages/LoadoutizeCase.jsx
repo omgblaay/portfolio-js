@@ -1,18 +1,19 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import Button from "../components/Button.jsx";
-import Link from "../components/Link.jsx";
 import Header from "../components/Header.jsx";
-import Footer from "../components/Footer.jsx";
+import CaseFooter from "../components/CaseFooter.jsx";
 import LoadoutCardShowcase from "../components/LoadoutCardShowcase.jsx";
 import TechnologyNetwork from "../components/TechnologyNetwork.jsx";
 import CaseStudyTitleBar from "../components/CaseStudyTitleBar.jsx";
+import CaseLayout from "../components/CaseLayout.jsx";
 import { sitePath } from "../lib/paths.js";
-import { LuArrowUpRight } from "react-icons/lu";
+import { LuArrowUpRight, LuMedal, LuThumbsUp } from "react-icons/lu";
 
 const sections = [
   ["Context", "context"],
   ["Problem", "problem"],
   ["Approach", "approach"],
+  ["Rating", "rating"],
   ["Product", "product"],
   ["Outcome", "outcome"],
 ];
@@ -27,25 +28,7 @@ function SectionHeading({ number, title, aside }) {
 }
 
 function LoadoutizeCase() {
-  const [active, setActive] = useState("context");
   const titleRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.2, 0.5, 1] },
-    );
-    sections.forEach(([, id]) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div className="case-study">
@@ -124,6 +107,7 @@ function LoadoutizeCase() {
           </dl>
         </section>
 
+        <CaseLayout sections={sections}>
         <section className="case-study-section case-study-wide" id="context">
           <SectionHeading
             number="01"
@@ -251,6 +235,89 @@ function LoadoutizeCase() {
           </p>
         </section>
 
+        <section className="case-study-section case-study-wide" id="rating">
+          <SectionHeading
+            title="One early vote should not outrank five hundred"
+            aside="Alternative considered"
+          />
+          <div className="case-study-brief">
+            <p>
+              The first version stored a single like counter. Anyone could
+              click it repeatedly, and the rating ring on cards showed a
+              placeholder value. Before connecting real ratings, I wrote down
+              two ways to rank builds and compared them on paper
+            </p>
+          </div>
+          <div className="case-study-decisions case-study-decisions--compare">
+            <div className="case-study-decision">
+              <div className="decision-icon decision-icon--rejected" aria-hidden="true">
+                <span className="decision-icon__tile"><LuThumbsUp /></span>
+                <span className="decision-icon__chip">100%</span>
+              </div>
+              <span>Considered / Rejected</span>
+              <h3>One number from likes</h3>
+              <p>
+                Show and sort builds by their like count or a single approval
+                percentage. It is simple, but a like count ignores dislikes,
+                and a percentage gives a build with one like 100%, enough to
+                outrank a build with 500 likes and 50 dislikes
+              </p>
+            </div>
+            <div className="case-study-decision">
+              <div className="decision-icon decision-icon--chosen" aria-hidden="true">
+                <span className="decision-icon__tile"><LuMedal /></span>
+                <span className="decision-icon__chip">S-</span>
+              </div>
+              <span>Chosen / Shipped</span>
+              <h3>Two numbers with two jobs</h3>
+              <p>
+                An approval grade from likes and dislikes appears only after 5
+                votes; until then the card says there is not enough data. A
+                separate score, likes + 2 × favorites − dislikes, takes volume
+                into account. Reactions are stored per user, so each person can
+                vote once and undo it
+              </p>
+            </div>
+          </div>
+          <figure className="case-study-compare-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Build</th>
+                  <th scope="col">Votes</th>
+                  <th scope="col">One percentage</th>
+                  <th scope="col">Shipped approach</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">A</th>
+                  <td>1 like</td>
+                  <td>100%, listed first</td>
+                  <td>No grade yet, listed after rated builds</td>
+                </tr>
+                <tr>
+                  <th scope="row">B</th>
+                  <td>500 likes, 50 dislikes</td>
+                  <td>91%, listed second</td>
+                  <td>S- grade (91%), listed first</td>
+                </tr>
+              </tbody>
+            </table>
+            <figcaption>
+              Worked example from my design plan, not user data
+            </figcaption>
+          </figure>
+          <p className="case-study-bridge">
+            The plan changed during implementation. It weighted favorites
+            inside the percentage and showed a grade after 3 votes; the release
+            counts only likes and dislikes towards the grade, keeps favorites in
+            the score, and waits for 5 votes. The chosen approach was not tested
+            with users, and the vote threshold and favorite weight are still
+            starting guesses that need real usage data
+          </p>
+        </section>
+
         <section className="case-study-section case-study-wide" id="product">
           <SectionHeading
             number="04"
@@ -365,41 +432,9 @@ function LoadoutizeCase() {
             </div>
           </div>
         </section>
-
-        <Link
-          className="case-study-next case-study-wide"
-          href={`${sitePath()}#selected-work`}
-          plain
-        >
-          <span>Continue exploring</span>
-          <strong>Back to selected work</strong>
-          <LuArrowUpRight aria-hidden="true" />
-        </Link>
+        </CaseLayout>
       </main>
-      <Footer />
-      <nav className="case-index" aria-label="Case study sections">
-        <div className="case-index-inner">
-          {sections.map(([label, id], index) => {
-            const activeIndex = sections.findIndex(
-              ([, sectionId]) => sectionId === active,
-            );
-            const isActive = active === id;
-            const isAdjacent = Math.abs(index - activeIndex) === 1;
-            return (
-              <Link
-                key={id}
-                href={`#${id}`}
-                plain
-                className={`case-index-link${isActive ? " is-active" : ""}${isAdjacent ? " is-adjacent" : ""}`}
-                aria-current={isActive ? "location" : undefined}
-                aria-label={label}
-              >
-                <span className="case-index-label">{label}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
+      <CaseFooter />
     </div>
   );
 }

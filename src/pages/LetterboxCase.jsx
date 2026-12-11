@@ -3,9 +3,10 @@ import { LuArrowUpRight } from 'react-icons/lu'
 import Button from '../components/Button.jsx'
 import Link from '../components/Link.jsx'
 import Header from '../components/Header.jsx'
-import Footer from '../components/Footer.jsx'
+import CaseFooter from '../components/CaseFooter.jsx'
 import TechnologyNetwork from '../components/TechnologyNetwork.jsx'
 import CaseStudyTitleBar from '../components/CaseStudyTitleBar.jsx'
+import CaseLayout from '../components/CaseLayout.jsx'
 import { sitePath } from '../lib/paths.js'
 
 const image = (name) => sitePath(`media/letterbox-case/${name}`)
@@ -17,6 +18,14 @@ const features = [
   ['Dashboard', 'A quick view of incoming, delivered, and delayed items'],
   ['Digital archive', 'A place to store and organize mail'],
   ['Navigation', 'Clear paths between the inbox, originals, and archive'],
+]
+
+const sections = [
+  ['Brief', 'context'],
+  ['Process', 'process'],
+  ['Features', 'features'],
+  ['Testing', 'testing'],
+  ['Outcome', 'outcome'],
 ]
 
 function SectionTitle({ title, aside }) {
@@ -58,6 +67,7 @@ export default function LetterBoxCase() {
         </dl>
       </section>
 
+      <CaseLayout sections={sections}>
       <section className="case-study-section case-study-wide" id="context">
         <SectionTitle number="01" title="Physical mail, organized in a digital inbox" aside="The brief" />
         <div className="letterbox-prose">
@@ -99,9 +109,8 @@ export default function LetterBoxCase() {
         <div className="letterbox-prose"><p>The documented deliverable is a mobile prototype refined after usability feedback. The source does not provide post-launch adoption or task-success measurements, so the effect on real use remains unknown</p></div>
         <div className="case-study-actions"><Button href={prototype} external>Open Figma prototype <LuArrowUpRight aria-hidden="true" /></Button></div>
       </section>
-
-      <Link className="case-study-next case-study-wide" href={`${sitePath()}#selected-work`} plain><span>Continue exploring</span><strong>Back to selected work</strong><LuArrowUpRight aria-hidden="true" /></Link>
+      </CaseLayout>
     </main>
-    <Footer />
+    <CaseFooter />
   </div>
 }

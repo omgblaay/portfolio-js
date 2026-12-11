@@ -1,5 +1,6 @@
 export const caseStudySlugs = [
   'loadoutize',
+  'meorhr',
   'naidfe-template',
   'pay-refore-template',
   'letterbox',

@@ -4130,7 +4130,7 @@ h1, h2, h3, h4,
 .work-meta h3, .tool-card h3,
 .about-copy h3, .experience-label h3, .stack-card h3,
 .footer-main h2, .hero-feature-copy strong,
-.case-study h1, .case-study h2, .case-study h3, .case-study-next strong {
+.case-study h1, .case-study h2, .case-study h3 {
   font-weight: 600
 }
 
@@ -4227,12 +4227,6 @@ h1, h2, h3, h4,
   width: 21px;
   height: 21px;
   vertical-align: middle
-}
-
-.case-study-next>svg {
-  align-self: center;
-  width: 2.5rem;
-  height: 2.5rem
 }
 
 /* Navigation */
@@ -5235,10 +5229,6 @@ h1, h2, h3, h4,
   font-size: clamp(2.8rem, 4.1vw, 4.7rem)
 }
 
-.case-study-next strong {
-  font-size: clamp(1.65rem, 2.8vw, 3rem)
-}
-
 @media(max-width:760px) {
   .hero-headline h1 {
     font-size: clamp(1.85rem, 6vw, 2.6rem)
@@ -5282,10 +5272,6 @@ h1, h2, h3, h4,
 
   .case-study-heading h2 {
     font-size: clamp(1.9rem, 6vw, 2.8rem)
-  }
-
-  .case-study-next strong {
-    font-size: 1.75rem
   }
 }
 

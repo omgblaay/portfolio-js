@@ -1,15 +1,20 @@
 import { useRef } from "react";
 import { LuArrowUpRight } from "react-icons/lu";
 import Header from "../components/Header.jsx";
-import Footer from "../components/Footer.jsx";
+import CaseFooter from "../components/CaseFooter.jsx";
 import Button from "../components/Button.jsx";
-import Link from "../components/Link.jsx";
 import CaseStudyMedia from "../components/CaseStudyMedia.jsx";
 import TechnologyNetwork from "../components/TechnologyNetwork.jsx";
 import CaseStudyTitleBar from "../components/CaseStudyTitleBar.jsx";
+import CaseLayout from "../components/CaseLayout.jsx";
 import { caseStudies } from "../data/caseStudies.js";
 import { projects } from "../data/portfolio.js";
-import { sitePath } from "../lib/paths.js";
+
+const sections = [
+  ["Context", "context"],
+  ["My role", "work"],
+  ["Outcome", "outcome"],
+];
 
 export default function ProjectCase({ slug }) {
   const project = projects.find((item) => item.slug === slug);
@@ -66,6 +71,7 @@ export default function ProjectCase({ slug }) {
           </dl>
         </section>
 
+        <CaseLayout sections={sections}>
         <section className="case-study-section case-study-wide" id="context">
           <div className="case-study-heading">
             <h2>{study.contextTitle}</h2>
@@ -103,18 +109,9 @@ export default function ProjectCase({ slug }) {
             ))}
           </div>
         </section>
-
-        <Link
-          className="case-study-next case-study-wide"
-          href={`${sitePath()}#selected-work`}
-          plain
-        >
-          <span>Continue exploring</span>
-          <strong>Back to selected work</strong>
-          <LuArrowUpRight aria-hidden="true" />
-        </Link>
+        </CaseLayout>
       </main>
-      <Footer />
+      <CaseFooter />
     </div>
   );
 }

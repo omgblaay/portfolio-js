@@ -3,6 +3,7 @@ import { LuX } from 'react-icons/lu'
 import Home from './pages/Home.jsx'
 import LoadoutizeCase from './pages/LoadoutizeCase.jsx'
 import LetterboxCase from './pages/LetterboxCase.jsx'
+import MeOrHRCase from './pages/MeOrHRCase.jsx'
 import ProjectCase from './pages/ProjectCase.jsx'
 import PageMotion from './components/PageMotion.jsx'
 import BottomProgressiveBlur from './components/BottomProgressiveBlur.jsx'
@@ -23,7 +24,7 @@ const setMeta = (key, value, property = 'name') => {
 const updateCaseMetadata = (slug) => {
   const project = projects.find((item) => item.slug === slug)
   if (!project) return
-  const detailType = ['loadoutize', 'letterbox'].includes(slug) ? 'case study' : 'project summary'
+  const detailType = ['loadoutize', 'letterbox', 'meorhr'].includes(slug) ? 'case study' : 'project summary'
   const title = `${project.name} ${detailType} — Krystian Błaszczyk`
   const url = `${window.location.origin}${window.location.pathname}`
   const image = new URL(project.image, window.location.origin).href
@@ -61,7 +62,7 @@ const resetCaseMetadata = () => {
   setMeta('twitter:image', image)
   document.head.querySelector('link[rel="canonical"]')?.remove()
 }
-const CasePage = ({ slug }) => slug === 'loadoutize' ? <LoadoutizeCase /> : slug === 'letterbox' ? <LetterboxCase /> : <ProjectCase slug={slug} />
+const CasePage = ({ slug }) => slug === 'loadoutize' ? <LoadoutizeCase /> : slug === 'letterbox' ? <LetterboxCase /> : slug === 'meorhr' ? <MeOrHRCase /> : <ProjectCase slug={slug} />
 
 export default function App() {
   const directCase = useRef(Boolean(getCaseStudySlug(window.location.pathname))).current

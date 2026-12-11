@@ -5,5 +5,6 @@ import '@fontsource-variable/plus-jakarta-sans'
 import './styles/site.css'
 import './styles/loadout-cards.css'
 import './styles/technology-network.css'
+import './styles/case-layout.css'
 
 createRoot(document.getElementById('root')).render(<App />)

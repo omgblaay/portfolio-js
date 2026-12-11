@@ -30,15 +30,23 @@ export default function WorkTransition({ from = '#e9e9e9', to = '#101010' }) {
     const section = sectionRef.current
     if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const tiles = [...section.querySelectorAll('.work-transition-tile')]
+    // Inside the homepage case drawer the drawer scrolls, not the window.
+    const scroller = section.closest('.case-drawer') || window
     let frame = 0
     let lastProgress = -1
 
     const update = () => {
       frame = 0
       const bounds = section.getBoundingClientRect()
-      const startLine = window.innerHeight * .9
-      const endLine = window.innerHeight * .24 - bounds.height
-      const progress = clamp((startLine - bounds.top) / (startLine - endLine))
+      const viewTop = scroller === window ? 0 : scroller.getBoundingClientRect().top
+      const viewHeight = scroller === window ? window.innerHeight : scroller.clientHeight
+      const startLine = viewTop + viewHeight * .9
+      const endLine = viewTop + viewHeight * .24 - bounds.height
+      // A short page (e.g. a case study footer) can run out of scroll before the end line: finish there.
+      const scrollTop = scroller === window ? window.scrollY : scroller.scrollTop
+      const scrollMax = (scroller === window ? document.documentElement.scrollHeight : scroller.scrollHeight) - viewHeight
+      const atEnd = scrollTop >= scrollMax - 2 && bounds.top < viewTop + viewHeight
+      const progress = atEnd ? 1 : clamp((startLine - bounds.top) / (startLine - endLine))
       if (Math.abs(progress - lastProgress) < .001) return
       lastProgress = progress
       const tileRanks = window.innerWidth <= 600 ? rankSets.mobile : window.innerWidth <= 900 ? rankSets.tablet : rankSets.desktop
@@ -50,11 +58,11 @@ export default function WorkTransition({ from = '#e9e9e9', to = '#101010' }) {
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
     const resize = () => { lastProgress = -1; schedule() }
     schedule()
-    window.addEventListener('scroll', schedule, { passive: true })
+    scroller.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', resize)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
+      scroller.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', resize)
     }
   }, [])

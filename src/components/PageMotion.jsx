@@ -60,6 +60,37 @@ export default function PageMotion({ caseStudy, rootSelector }) {
         })
       }
 
+      // Case content: fade in, rise slightly and sharpen from a blur, staggered within each group
+      // that enters together. Images are left out: they keep their own wipe reveal below.
+      const revealTargets = caseStudy ? findAll([
+        '.case-study-facts > div',
+        '.case-layout-body :is(.case-study-heading, .letterbox-section-title) > *',
+        '.case-layout-body :is(.letterbox-prose, .case-study-brief, .case-study-draft-copy, .case-study-build) > *',
+        '.case-layout-body :is(.case-study-reflection, .letterbox-testing) > *',
+        '.case-layout-body :is(.case-study-decisions, .letterbox-features, .letterbox-steps, .case-study-context-grid, .case-study-flow) > *',
+        '.case-layout-body :is(.case-study-bridge, .case-study-compare-table, .case-study-screen-copy, .case-study-actions, .case-study-next)',
+        '.case-layout-body :is(.letterbox-image, .case-study-media) figcaption',
+      ].join(', ')) : []
+      let revealBatch = []
+      if (revealTargets.length) {
+        gsap.set(revealTargets, { autoAlpha: 0, y: 24, filter: 'blur(8px)' })
+        revealBatch = ScrollTrigger.batch(revealTargets, {
+          scroller,
+          start: 'top 90%',
+          once: true,
+          onEnter: (batch) => gsap.to(batch, {
+            autoAlpha: 1,
+            y: 0,
+            filter: 'blur(0px)',
+            duration: 0.7,
+            ease: easeOut,
+            stagger: 0.08,
+            overwrite: true,
+            clearProps: 'opacity,visibility,transform,filter',
+          }),
+        })
+      }
+
       const images = caseStudy
         ? findAll('.case-study-screen img, .letterbox-image img')
         : findAll('.work-card .work-image, .hero-feature-image')
@@ -160,6 +191,7 @@ export default function PageMotion({ caseStudy, rootSelector }) {
 
       ScrollTrigger.refresh()
       return () => {
+        revealBatch.forEach((trigger) => trigger.kill())
         flowTrigger?.kill()
         flow?.classList.remove('is-sweeping')
         if (flow) document.removeEventListener('visibilitychange', syncFlow)

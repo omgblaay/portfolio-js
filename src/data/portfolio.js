@@ -15,6 +15,18 @@ export const projects = [
     featured: true,
   },
   {
+    name: "MeOrHR",
+    year: "2026",
+    type: "Product design · Development",
+    contribution: "Designed and built a community job board from idea to live MVP",
+    description:
+      "A job board that shows what happens after you apply",
+    image: sitePath("media/meorhr-cover.jpg"),
+    href: sitePath("project/meorhr/"),
+    slug: "meorhr",
+    externalUrl: "https://meorhr.com/",
+  },
+  {
     name: "Naidfe Template",
     year: "2026",
     type: "Webflow · GSAP",
