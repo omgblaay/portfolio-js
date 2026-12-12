@@ -56,7 +56,7 @@ export default function MeOrHRCase() {
     <main>
       <section className="case-study-hero case-study-wide letterbox-hero" aria-labelledby="case-title">
         <div className="case-study-intro">
-          <p className="case-study-kicker">Own product · Product design & development</p>
+          <p className="case-study-kicker">Own product · Product design & development · 2026–present</p>
           <h1 id="case-title" ref={titleRef}>MeOrHR</h1>
           <CaseStudyTitleBar title="MeOrHR" titleRef={titleRef} />
           <p>A community job board that shows what happens after you apply, so candidates can tell whether silence is about them or about the company</p>

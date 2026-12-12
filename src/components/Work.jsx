@@ -2,6 +2,7 @@ import { LuArrowUpRight } from 'react-icons/lu'
 import { projects } from '../data/portfolio.js'
 import { sitePath } from '../lib/paths.js'
 import Link, { LinkText } from './Link.jsx'
+import OwlIdea from './OwlIdea.jsx'
 
 export default function Work() {
   return (
@@ -12,6 +13,7 @@ export default function Work() {
           <h2>
             Selected work<span className="heading-count">06</span>
           </h2>
+          <OwlIdea />
         </div>
         <p>
           Digital products, systems, and experiences built across design and

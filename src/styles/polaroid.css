@@ -81,25 +81,3 @@
     --polaroid-width: min(320px, 82%);
   }
 }
-
-/* ── Forge (Experience title) ──────────────────────────────────────
-   ForgeHammer.jsx: hammer strikes a hot blade, sparks fly, then it floats. */
-.forge {
-  width: min(260px, 100%);
-  margin-top: 28px;
-  pointer-events: none;
-}
-
-.forge svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-@media (max-width: 900px) {
-  .forge {
-    width: min(220px, 70%);
-    margin-top: 18px;
-  }
-}

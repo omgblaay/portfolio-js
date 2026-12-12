@@ -46,7 +46,7 @@ function LoadoutizeCase() {
               aria-hidden="true"
             />
             <p className="case-study-kicker">
-              Independent product · UX case study · 2026
+              Independent product · UX case study · 2026–present
             </p>
             <h1 id="case-title" ref={titleRef}>
               Loadoutize

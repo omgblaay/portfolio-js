@@ -2092,10 +2092,10 @@ html {
 }
 
 .about-name {
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  font-size: .8rem;
-  font-weight: 800
+  letter-spacing: -.01em;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  font-weight: 600
 }
 
 .about-copy h3 {
@@ -3386,7 +3386,7 @@ html {
 }
 
 .about-name {
-  color: #555555
+  color: #111111
 }
 
 .about-copy h3 {

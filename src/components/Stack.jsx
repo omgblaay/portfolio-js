@@ -1,4 +1,5 @@
 import { stacks } from '../data/portfolio.js'
+import WrenchBolt from './WrenchBolt.jsx'
 import { sitePath } from '../lib/paths.js'
 import {
   SiCapacitor, SiClaude, SiFigma, SiFramer, SiGithub, SiMake,
@@ -57,6 +58,7 @@ export default function Stack() {
           <h2>
             How I build
           </h2>
+          <WrenchBolt />
         </div>
         <p>Choosing the right tools for a clear, maintainable result</p>
       </div>

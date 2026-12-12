@@ -3,7 +3,7 @@ import { sitePath } from '../lib/paths.js'
 export const projects = [
   {
     name: "Loadoutize",
-    year: "2026",
+    year: "2026–present",
     type: "Product design · Development",
     contribution: "Designed and built the product from concept to MVP",
     description:
@@ -16,7 +16,7 @@ export const projects = [
   },
   {
     name: "MeOrHR",
-    year: "2026",
+    year: "2026–present",
     type: "Product design · Development",
     contribution: "Designed and built a community job board from idea to live MVP",
     description:

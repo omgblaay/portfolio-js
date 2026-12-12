@@ -107,7 +107,7 @@ export default function HomeHero() {
                   alt=""
                   aria-hidden="true"
                 />
-                <span className="hero-feature-year">2026</span>
+                <span className="hero-feature-year">2026–present</span>
               </div>
               <div className="hero-feature-tags">
                 <span>Product design</span>

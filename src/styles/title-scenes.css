@@ -1,0 +1,27 @@
+/* ── Section-title scenes ───────────────────────────────────────────
+   Small animated SVGs under section titles: OwlIdea (Selected work), WrenchBolt (How I build),
+   ForgeHammer (Where I've worked). Motion lives in the components (shared setup in lib/sceneMotion.js); this only sizes them. */
+.title-scene {
+  width: min(250px, 100%);
+  margin-top: 26px;
+  cursor: pointer; /* click replays the scene */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.title-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wrench-scene {
+  width: min(230px, 100%);
+}
+
+@media (max-width: 900px) {
+  .title-scene {
+    width: min(210px, 66%);
+    margin-top: 18px;
+  }
+}

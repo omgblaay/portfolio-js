@@ -1,8 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { loopRandomly, playOnView, random, spawnDot } from '../lib/sceneMotion.js'
 
 // Blacksmith scene for the "Where I've worked" title: four strikes on a hot blade, sparks on each hit,
 // then the hammer lifts away and floats while embers drift up from the metal.
@@ -10,8 +8,6 @@ const PIVOT = '240 92' // where the hand holds the handle; the hammer rotates ar
 const STRIKE = { x: 130, y: 113 } // hammer face meets the blade here
 const RAISED = 34 // degrees; positive lifts the head (it sits left of the pivot)
 const SPARK_COLORS = ['#ffd27a', '#ffb347', '#ff8a2a', '#fff1c9']
-
-const random = gsap.utils.random
 
 export default function ForgeHammer() {
   const rootRef = useRef(null)
@@ -22,106 +18,75 @@ export default function ForgeHammer() {
     const hammer = root.querySelector('.forge-hammer')
     const glow = root.querySelectorAll('.forge-glow')
     const particles = root.querySelector('.forge-particles')
-    const svgNs = 'http://www.w3.org/2000/svg'
 
-    const media = gsap.matchMedia()
-    media.add('(prefers-reduced-motion: reduce)', () => {
-      gsap.set(hammer, { rotation: 18, svgOrigin: PIVOT })
-      gsap.set(glow, { opacity: .35 })
-    })
+    return playOnView(root, {
+      reduced: () => {
+        gsap.set(hammer, { rotation: 18, svgOrigin: PIVOT })
+        gsap.set(glow, { opacity: .35 })
+      },
+      build: (state) => {
+        let embers = null
 
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      let emberCall = null
-      let visible = false
-
-      const spawn = (radius, color) => {
-        const dot = document.createElementNS(svgNs, 'circle')
-        dot.setAttribute('r', radius)
-        dot.setAttribute('cx', STRIKE.x)
-        dot.setAttribute('cy', STRIKE.y)
-        dot.setAttribute('fill', color)
-        particles.appendChild(dot)
-        return dot
-      }
-
-      // Hit sparks: thrown up and out, then pulled down by "gravity" while they burn out.
-      const burst = (strength) => {
-        for (let i = 0; i < 12 + strength * 4; i++) {
-          const dot = spawn(random(.9, 2.2), gsap.utils.random(SPARK_COLORS))
-          const angle = random(-172, -8) * Math.PI / 180
-          const distance = random(26, 70) * (.7 + strength * .15)
-          const dx = Math.cos(angle) * distance
-          const rise = Math.sin(angle) * distance
-          const duration = random(.45, .85)
-          gsap.timeline({ onComplete: () => dot.remove() })
-            .to(dot, { x: dx, duration, ease: 'power1.out' }, 0)
-            .to(dot, { y: rise, duration: duration * .45, ease: 'power2.out' }, 0)
-            .to(dot, { y: rise + random(18, 40), duration: duration * .55, ease: 'power2.in' }, duration * .45)
-            .to(dot, { opacity: 0, scale: .2, transformOrigin: 'center', duration: duration * .5, ease: 'power1.in' }, duration * .5)
+        // Hit sparks: thrown up and out, then pulled down by "gravity" while they burn out.
+        const burst = (strength) => {
+          for (let i = 0; i < 12 + strength * 4; i++) {
+            const dot = spawnDot(particles, STRIKE.x, STRIKE.y, random(.9, 2.2), random(SPARK_COLORS))
+            const angle = random(-172, -8) * Math.PI / 180
+            const distance = random(26, 70) * (.7 + strength * .15)
+            const dx = Math.cos(angle) * distance
+            const rise = Math.sin(angle) * distance
+            const duration = random(.45, .85)
+            gsap.timeline({ onComplete: () => dot.remove() })
+              .to(dot, { x: dx, duration, ease: 'power1.out' }, 0)
+              .to(dot, { y: rise, duration: duration * .45, ease: 'power2.out' }, 0)
+              .to(dot, { y: rise + random(18, 40), duration: duration * .55, ease: 'power2.in' }, duration * .45)
+              .to(dot, { opacity: 0, scale: .2, transformOrigin: 'center', duration: duration * .5, ease: 'power1.in' }, duration * .5)
+          }
         }
-      }
 
-      // Idle embers: slow, wobbling rise from the cooling metal.
-      const ember = () => {
-        if (visible) {
-          const dot = spawn(random(.8, 1.6), gsap.utils.random(SPARK_COLORS))
+        // Idle embers: slow, wobbling rise from the cooling metal.
+        const ember = () => {
+          if (!state.visible) return
+          const dot = spawnDot(particles, STRIKE.x, STRIKE.y, random(.8, 1.6), random(SPARK_COLORS))
           gsap.set(dot, { x: random(-34, 34), opacity: 0 })
           gsap.timeline({ onComplete: () => dot.remove() })
             .to(dot, { opacity: random(.6, 1), duration: .3 })
             .to(dot, { y: random(-70, -110), x: `+=${random(-18, 18)}`, duration: random(2.2, 3.4), ease: 'sine.out' }, 0)
             .to(dot, { opacity: 0, duration: 1 }, '-=1')
         }
-        emberCall = gsap.delayedCall(random(.25, .6), ember)
-      }
 
-      gsap.set(hammer, { rotation: RAISED, svgOrigin: PIVOT })
-      gsap.set(glow, { opacity: .25 })
+        gsap.set(hammer, { rotation: RAISED, svgOrigin: PIVOT })
+        gsap.set(glow, { opacity: .25 })
 
-      const strike = (tl, strength, rest) => tl
-        .to(hammer, { rotation: 0, duration: .15, ease: 'power3.in' })
-        .add(() => burst(strength))
-        .to(glow, { opacity: 1, duration: .05 }, '<')
-        .to(root, { x: random(-1.5, 1.5), y: 1.5, duration: .05, yoyo: true, repeat: 1 }, '<')
-        .to(glow, { opacity: .6, duration: .4 }, '>')
-        .to(hammer, { rotation: RAISED, duration: .42, ease: 'power2.out' }, '<-.05')
-        .to({}, { duration: rest })
+        const strike = (tl, strength, rest) => tl
+          .to(hammer, { rotation: 0, duration: .15, ease: 'power3.in' })
+          .add(() => burst(strength))
+          .to(glow, { opacity: 1, duration: .05 }, '<')
+          .to(root, { x: random(-1.5, 1.5), y: 1.5, duration: .05, yoyo: true, repeat: 1 }, '<')
+          .to(glow, { opacity: .6, duration: .4 }, '>')
+          .to(hammer, { rotation: RAISED, duration: .42, ease: 'power2.out' }, '<-.05')
+          .to({}, { duration: rest })
 
-      const tl = gsap.timeline({ paused: true })
-      strike(tl, 1, .12)
-      strike(tl, 1, .12)
-      strike(tl, 1.4, .18)
-      strike(tl, 2, 0)
-      // Lift away and hover; the blade keeps a dim glow while it cools.
-      tl.to(hammer, { rotation: 20, y: -10, duration: .9, ease: 'power2.out' })
-        .to(glow, { opacity: .4, duration: 2.4, ease: 'sine.out' }, '<')
-        .add(() => {
-          gsap.to(hammer, { y: -16, rotation: 23, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 })
-          gsap.to(glow, { opacity: .3, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 })
-          ember()
-        })
+        const timeline = gsap.timeline({ paused: true })
+        strike(timeline, 1, .12)
+        strike(timeline, 1, .12)
+        strike(timeline, 1.4, .18)
+        strike(timeline, 2, 0)
+        // Lift away and hover; the blade keeps a dim glow while it cools.
+        timeline.to(hammer, { rotation: 20, y: -10, duration: .9, ease: 'power2.out' })
+          .to(glow, { opacity: .4, duration: 2.4, ease: 'sine.out' }, '<')
+          // Endless float lives inside the intro timeline, so killing the timeline (replay, unmount) stops it.
+          .add(() => { embers = loopRandomly(ember, .25, .6) })
+          .to(hammer, { y: -16, rotation: 23, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 })
+          .to(glow, { opacity: .3, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }, '<')
 
-      const trigger = ScrollTrigger.create({
-        trigger: root,
-        start: 'top 85%',
-        end: 'bottom top',
-        onToggle: (self) => { visible = self.isActive },
-        onEnter: () => tl.play(),
-      })
-      visible = trigger.isActive
-      if (visible) tl.play()
-
-      return () => {
-        emberCall?.kill()
-        trigger.kill()
-        particles.replaceChildren()
-      }
+        return { timeline, cleanup: () => { embers?.kill(); particles.replaceChildren() } }
+      },
     })
-
-    return () => media.revert()
   }, [])
 
   return (
-    <div className="forge" ref={rootRef} aria-hidden="true">
+    <div className="title-scene forge" ref={rootRef} aria-hidden="true">
       <svg viewBox="0 0 280 180" role="presentation">
         <defs>
           <linearGradient id="forge-steel" x1="0" y1="0" x2="0" y2="1">
